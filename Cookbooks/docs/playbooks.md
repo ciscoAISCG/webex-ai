@@ -89,6 +89,14 @@ Search across the collection or combine filters for vertical, channel, feature, 
     <span class="playbook-card__link">Open playbook on GitHub →</span>
   </a>
 
+  <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/ai-memory-for-returning-voice-callers" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="customer-service" data-integrations="jds" data-complexity="intermediate" data-search="use ai memory for returning voice callers verify customer insight creation, use by a returning caller&#x27;s ai agent, and display in agent desktop customer journey. ai-memory customer-insights returning-caller customer-journey voice ai agent - autonomous (voice) customer service jds intermediate">
+    <span class="playbook-card__eyebrow">Playbook</span>
+    <h2>Use AI Memory for returning voice callers</h2>
+    <p>Verify customer insight creation, use by a returning caller&#x27;s AI agent, and display in Agent Desktop Customer Journey.</p>
+    <span class="playbook-card__tags">Customer Service</span>
+    <span class="playbook-card__link">Open playbook on GitHub →</span>
+  </a>
+
   <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/servicenow-hosted-account-recovery-mcp-ai-agent" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="authentication,self-service" data-integrations="mcp,service-now" data-complexity="advanced" data-search="servicenow-hosted account recovery mcp ai agent verify employees with servicenow security questions before unlocking a work account or resetting a password through a servicenow-hosted mcp server. account-recovery account-unlock password-reset service-now-hosted-mcp employee-verification voice ai agent - autonomous (voice) authentication self-service mcp servicenow advanced">
     <span class="playbook-card__eyebrow">Playbook</span>
     <h2>ServiceNow-Hosted Account Recovery MCP AI Agent</h2>
