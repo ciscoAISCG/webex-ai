@@ -28,8 +28,10 @@ keywords:
   - voicemail
 
 artifacts:
-  flows: []
-  settings: []
+  flows:
+    - exports/campaign-result-voicemail.json
+  settings:
+    - settings/campaign-screening.example.json
   samples: []
   tests: []
 
