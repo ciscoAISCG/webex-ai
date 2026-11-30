@@ -89,6 +89,14 @@ Search across the collection or combine filters for vertical, channel, feature, 
     <span class="playbook-card__link">Open playbook on GitHub →</span>
   </a>
 
+  <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/post-call-ai-summary-reporting" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-assistant-wrap-up-summary" data-customer_journeys="customer-service" data-integrations="rest-api" data-complexity="intermediate" data-search="retrieve ai assistant post-call summaries for supervisor reporting retrieve ai assistant wrap-up summaries after contact completion and expose selected fields through a historical analyzer report for supervisor visibility. post-call-summary supervisor-desktop analyzer-report historical-reporting voice ai assistant - wrap-up summary customer service rest api intermediate">
+    <span class="playbook-card__eyebrow">Playbook</span>
+    <h2>Retrieve AI Assistant Post-Call Summaries for Supervisor Reporting</h2>
+    <p>Retrieve AI Assistant wrap-up summaries after contact completion and expose selected fields through a historical Analyzer report for supervisor visibility.</p>
+    <span class="playbook-card__tags">Customer Service</span>
+    <span class="playbook-card__link">Open playbook on GitHub →</span>
+  </a>
+
   <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/ai-memory-for-returning-voice-callers" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="customer-service" data-integrations="jds" data-complexity="intermediate" data-search="use ai memory for returning voice callers verify customer insight creation, use by a returning caller&#x27;s ai agent, and display in agent desktop customer journey. ai-memory customer-insights returning-caller customer-journey voice ai agent - autonomous (voice) customer service jds intermediate">
     <span class="playbook-card__eyebrow">Playbook</span>
     <h2>Use AI Memory for returning voice callers</h2>
@@ -150,14 +158,6 @@ Search across the collection or combine filters for vertical, channel, feature, 
     <h2>Configure Custom Data and Custom Events for AI Agents</h2>
     <p>Pass session data to an Autonomous Voice AI Agent, handle source-flow action exits through VAV2, parse MetaData, and return fulfillment data to continue the same conversation.</p>
     <span class="playbook-card__tags">Customer Service · Self-Service · Routing &amp; Transfer</span>
-    <span class="playbook-card__link">Open playbook on GitHub →</span>
-  </a>
-
-  <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/post-call-ai-summary-reporting" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-assistant-wrap-up-summary" data-customer_journeys="customer-service" data-integrations="rest-api" data-complexity="intermediate" data-search="retrieve ai assistant post-call summaries for supervisor reporting retrieve ai assistant wrap-up summaries after contact completion and expose selected fields through a historical analyzer report for supervisor visibility. post-call-summary supervisor-desktop analyzer-report historical-reporting voice ai assistant - wrap-up summary customer service rest api intermediate">
-    <span class="playbook-card__eyebrow">Playbook</span>
-    <h2>Retrieve AI Assistant Post-Call Summaries for Supervisor Reporting</h2>
-    <p>Retrieve AI Assistant wrap-up summaries after contact completion and expose selected fields through a historical Analyzer report for supervisor visibility.</p>
-    <span class="playbook-card__tags">Customer Service</span>
     <span class="playbook-card__link">Open playbook on GitHub →</span>
   </a>
 

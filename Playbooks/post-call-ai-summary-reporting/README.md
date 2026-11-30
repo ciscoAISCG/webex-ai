@@ -123,6 +123,17 @@ Test a normal call, a response with missing summary components, an authorization
 | Analyzer fields are empty | Verify subflow output mappings, matching data types, and the Reportable setting on each `AI_PostCall_*` variable. |
 | Supervisor cannot see the report | Verify Analyzer access, report folder permissions, team scope, and desktop layout assignment. Reload Desktop after layout changes. |
 
+### Outbound call crosses two flows and Analyzer stays blank
+
+Use this check when the campaign result flow sends a live answer to a separate treatment flow through **GoTo Entry Point**, and the treatment's post-call lookup and variable assignments succeed while the completed Analyzer row remains empty.
+
+1. Open the **published** campaign result and treatment flows. Add references to the same organization-level **reportable global variables** in both flows. Compare their variable IDs and types. Typical report fields include Full Summary and Initial Contact Reason. If you track collection state, reference that same reportable global in both flows as well.
+2. Before **GoTo Entry Point**, initialize only the collection state to a value such as `pending`. Leave the summary and contact reason empty until you retrieve the matching post-call record.
+3. After wrap-up, use the exact completed interaction and representative leg to select the `POST_CALL` summary. Write the available reporting fields, then set the final collection state. A state such as `partial` can be valid when the required fields were saved and only optional sections are unavailable.
+4. Verify the saved wrap-up reason and values on the **same Analyzer Session ID**. If only `pending` persists, trace the post-transfer writes. If the entire row stays blank, check the historical record and the report's variable bindings before changing wait timers.
+
+In the outbound validation case, the treatment already showed successful lookup and assignments. Adding the existing globals to the originating flow and initializing collection state there populated Full Summary and Initial Contact Reason on the next completed call. The row showed `partial` because an optional section was unavailable. Check generated summary accuracy separately against what happened on the call.
+
 ## References
 
 - [Webex Contact Center List Summaries API](https://developer.webex.com/webex-contact-center/docs/api/v1/agent-summaries/list-summaries)
