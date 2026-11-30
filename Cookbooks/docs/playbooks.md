@@ -81,6 +81,14 @@ Search across the collection or combine filters for vertical, channel, feature, 
 <p id="playbook-empty" hidden>No playbooks match these filters.</p>
 
 <div class="playbook-grid" id="playbook-grid">
+  <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/outbound-campaign-screening-and-voicemail" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="proactive-notifications" data-integrations="" data-complexity="intermediate" data-search="handle call screening and voicemail in webex outbound campaigns route detected voicemail to an approved callback message and test live pickup and handset screening with a webex outbound ivr campaign. outbound-campaign call-screening answering-machine-detection voicemail voice ai agent - autonomous (voice) proactive notifications intermediate">
+    <span class="playbook-card__eyebrow">Playbook</span>
+    <h2>Handle call screening and voicemail in Webex outbound campaigns</h2>
+    <p>Route detected voicemail to an approved callback message and test live pickup and handset screening with a Webex outbound IVR campaign.</p>
+    <span class="playbook-card__tags">Proactive Notifications</span>
+    <span class="playbook-card__link">Open playbook on GitHub →</span>
+  </a>
+
   <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/servicenow-hosted-account-recovery-mcp-ai-agent" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="authentication,self-service" data-integrations="mcp,service-now" data-complexity="advanced" data-search="servicenow-hosted account recovery mcp ai agent verify employees with servicenow security questions before unlocking a work account or resetting a password through a servicenow-hosted mcp server. account-recovery account-unlock password-reset service-now-hosted-mcp employee-verification voice ai agent - autonomous (voice) authentication self-service mcp servicenow advanced">
     <span class="playbook-card__eyebrow">Playbook</span>
     <h2>ServiceNow-Hosted Account Recovery MCP AI Agent</h2>

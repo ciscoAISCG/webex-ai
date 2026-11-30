@@ -6,6 +6,7 @@ Browse by searching or filtering the [website catalog](../Cookbooks/docs/playboo
 
 | Playbook | Summary | Customer journey |
 |---|---|---|
+| [Handle call screening and voicemail in Webex outbound campaigns](outbound-campaign-screening-and-voicemail/README.md) | Route detected voicemail to an approved callback message and test live pickup and handset screening with a Webex outbound IVR campaign. | Proactive Notifications |
 | [ServiceNow-Hosted Account Recovery MCP AI Agent](servicenow-hosted-account-recovery-mcp-ai-agent/README.md) | Verify employees with ServiceNow security questions before unlocking a work account or resetting a password through a ServiceNow-hosted MCP server. | Authentication, Self-Service |
 | [Implement Google Maps MCP and SMS Fulfillment in a Webex Autonomous Voice Agent](google-maps-mcp-autonomous-voice-sms/README.md) | Configure Google Maps MCP for location search and route estimates, then use a Webex Connect fulfillment flow to search Google Places and send a selected location link to a customer by SMS. | Self-Service |
 | [Analyzer Order Tracking Autonomous AI Agent](analyzer-order-tracking-autonomous-ai-agent/README.md) | Verify callers before checking or cancelling an order, fulfill the actions through Webex Connect, and visualize outcomes in Webex Contact Center Analyzer. | Order Management, Self-Service |
