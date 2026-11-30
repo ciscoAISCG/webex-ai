@@ -1,0 +1,99 @@
+{
+  "purpose": "Configuration reference for native Voice Flow confirmation tests and AI action wiring",
+  "fixture": {
+    "fixture_enabled": false,
+    "requested_reference": "DEMO-1024",
+    "trusted_reference": "DEMO-1024",
+    "email_approved": false,
+    "sms_approved": false,
+    "email_recipient": null,
+    "sms_destination": null,
+    "email_entry_point": null,
+    "sms_entry_point": null
+  },
+  "action_contract": {
+    "inputs": {
+      "reference": "required string for a previously saved reference",
+      "sms_approved": "Boolean",
+      "email_approved": "Boolean",
+      "email_recipient": "optional normalized single mailbox when approved and read back"
+    },
+    "flow_owned_context": {
+      "trusted_reference": "Read from the saved transaction and require an exact match with the proposed reference.",
+      "trusted_inbound_sms_destination": "Verified customer identity on the inbound leg.",
+      "trusted_campaign_sms_destination": "Original called customer number verified from campaign context.",
+      "sms_number_format": "E.164"
+    },
+    "return_fields": {
+      "email_status": [
+        "not_requested",
+        "submitted",
+        "failed",
+        "unknown"
+      ],
+      "sms_status": [
+        "not_requested",
+        "submitted",
+        "failed",
+        "unknown"
+      ]
+    },
+    "example_action": {
+      "reference": "DEMO-1024",
+      "sms_approved": true,
+      "email_approved": true,
+      "email_recipient": "recipient@example.com"
+    },
+    "example_return": {
+      "email_status": "submitted",
+      "sms_status": "unknown"
+    }
+  },
+  "tests": [
+    {
+      "scenario": "disabled fixture",
+      "expected": {
+        "email_status": "not_requested",
+        "sms_status": "not_requested"
+      }
+    },
+    {
+      "scenario": "mismatched reference",
+      "override": {
+        "fixture_enabled": true,
+        "requested_reference": "DEMO-9999",
+        "email_approved": true,
+        "sms_approved": true
+      },
+      "expected": {
+        "email_status": "not_requested",
+        "sms_status": "not_requested"
+      }
+    },
+    {
+      "scenario": "approved email only",
+      "override": {
+        "fixture_enabled": true,
+        "email_approved": true
+      },
+      "expected": "One email submission to the configured controlled inbox and no SMS."
+    },
+    {
+      "scenario": "approved SMS only",
+      "override": {
+        "fixture_enabled": true,
+        "sms_approved": true
+      },
+      "expected": "One SMS submission to the configured controlled handset and no email."
+    },
+    {
+      "scenario": "both approved",
+      "override": {
+        "fixture_enabled": true,
+        "email_approved": true,
+        "sms_approved": true
+      },
+      "expected": "Each channel reports its own result. Verify the same reference at both controlled destinations."
+    }
+  ]
+}

@@ -21,6 +21,18 @@ Use this pattern when the caller can authorize a confirmation during a voice con
 - Trusted call context and a saved quote, order, or request reference from a flow or authorized backend.
 - A test phone and inbox, approved templates, and records for testing consent, decline, and retries.
 
+## Import and test samples
+
+- [Flow Designer channel test export](exports/voice-confirmation-channel-test.json) exercises the native **Send Email** and **Send SMS** activities with separate outcomes and a synthetic transaction reference.
+- [Configuration and action mapping example](settings/voice-confirmation-contract.example.json) shows the fixture settings, source-flow inputs, and destination rules for inbound and campaign routes.
+
+1. In Control Hub, go to **Contact Center → Customer Experience → Flows → Manage flows → Import**. Import the export as a new draft in a test tenant. Open **SendConfirmationEmail** and **SendConfirmationSMS** and select your local email and SMS entry points.
+2. Keep `fixture_enabled`, `email_approved` and `sms_approved` false for the first no-send test. Validate and publish a test version, bind it to a dedicated test entry point, and verify a fresh call skips both send activities.
+3. For a positive test, set `fixture_enabled` and only the requested channel flags to true. Set a controlled inbox or a controlled E.164 handset number. Publish the revised test version and verify the entry point selects it. Import defaults leave recipients blank, so choose those destinations explicitly. Use the same synthetic reference in the fixture and expected messages.
+4. Compare the channel activity results with actual receipt. An error or timeout must leave the other channel’s result independently observable. The sample uses fixture variables to test delivery safely and has no AI-agent dependency. For the AI-triggered test, map the approved action fields using the companion JSON in your existing inbound or campaign treatment flow. Test the selected engine’s action return separately.
+
+The export was checked offline. Native validation, sender binding checks, and inbox or handset receipt remain target-tenant checks. Disable the fixture switches after testing.
+
 ## Architecture and flow
 
 ```mermaid
@@ -38,13 +50,15 @@ flowchart LR
 ## Implementation
 
 1. **Provision senders and map the entry points.** Read back the active SMS sender and email sender configuration. In Flow Designer, add one native Send SMS activity and one native Send Email activity. Verify the selected sender bindings and include success, error, and timeout handling where exposed.
-2. **Separate transaction creation from optional delivery.** Save and verify the reference first. Let the AI agent offer text, email, both, or neither. Obtain one natural confirmation for the requested channels, including one email readback when email is requested.
+2. **Separate transaction creation from optional delivery.** Save and verify the reference first. Let the AI agent offer text, email, both, or neither. For email, read back the complete address and confirm it naturally. Carry the confirmed address and each channel’s approval into the delivery action. If the caller corrects the address, use the corrected and confirmed address.
 3. **Bind the action to the engine.** For the verified inbound event-and-resume pattern, use a separate source-flow event for delivery and read only declared fields. On the campaign’s Speech-to-Speech route, use a validated exit or handoff contract to supply permission and the saved reference to the Voice Flow. Verify same-session return only for engines and action paths that support it. The authorization and send rules are shared.
 4. **Verify the reference and resolve the recipient in Voice Flow.** Compare the action’s reference with trusted saved context. Resolve SMS to the approved inbound customer identity or the original campaign called customer number. Check the binding against the live call records. Normalize the phone number to the required format and validate the explicitly confirmed email address. Use a deterministic authorization gate for each channel and build structured JSON from declared fields where a payload is required.
 5. **Send only on approved channels.** Preserve the result for each requested channel. Prevent duplicate sends using the transaction reference, channel, and normalized recipient within the supported persistence scope. On an uncertain timeout, check delivery state before retrying. If retries span calls, use a durable deduplication or idempotency mechanism.
 6. **Continue with the outcome.** For a resumable action, return the channel results to the existing AI session. For a terminal or rep route, follow the configured exit using the same reference and outcome fields. Describe gateway acceptance as submitted and confirm receipt only when supported by delivery evidence.
 
 A proposed mapping needs only the saved reference, separate SMS and email approvals, and the confirmed email address when applicable. Resolve trusted contact identifiers and the SMS destination in Voice Flow. Add the real activity output names and outcome values from the selected tenant before deploying.
+
+When an HTTP handoff requires JSON, extract the declared fields and serialize them explicitly. Raw Virtual Agent V2 metadata can render as a Java-style `key=value` map. In the inbound event-and-resume example, carry the result as serialized JSON in a String and verify the actual event name and payload received by the existing AI session.
 
 ## Validation
 
