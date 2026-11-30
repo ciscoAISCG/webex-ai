@@ -1,0 +1,8 @@
+{
+  "name": "webex-ai-agent-knowledgeoptimizer",
+  "version": "0.1.0",
+  "description": "Create and optimize use-case-aware knowledge content for Webex AI Agent Studio retrieval-augmented generation.",
+  "author": {
+    "name": "Cisco AI SCG"
+  }
+}

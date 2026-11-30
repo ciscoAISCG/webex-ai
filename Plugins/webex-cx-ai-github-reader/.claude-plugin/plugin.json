@@ -1,0 +1,8 @@
+{
+  "name": "webex-cx-ai-github-reader",
+  "version": "0.1.0",
+  "description": "Answers questions using current content from the ciscoAISCG/webex-cx-ai GitHub repository.",
+  "author": {
+    "name": "AI SCG"
+  }
+}
