@@ -1,0 +1,1253 @@
+{
+  "orgId": "",
+  "version": 1,
+  "id": "",
+  "flowType": "FLOW",
+  "name": "Sample Returning Caller AI Memory",
+  "description": "Route an inbound test caller to an eligible autonomous AI agent for an AI Memory recall check.",
+  "comment": "",
+  "variables": [],
+  "process": {
+    "activities": {
+      "d6a7d37a-5aa4-5783-b62d-fb76940a9261": {
+        "id": "d6a7d37a-5aa4-5783-b62d-fb76940a9261",
+        "name": "NewContact",
+        "group": "start",
+        "properties": {
+          "activityId": "start",
+          "activityVersionNumber": null,
+          "name": "NewContact",
+          "activityName": "NewContact",
+          "channelType": "telephony",
+          "activityType": "logic",
+          "event": "NewContact",
+          "flowType": {
+            "eventSourceId": "5eff0e2eb10162499bc9f932",
+            "eventSourceName": "WebexContactCenter",
+            "eventSpecificationId": "5f2d02144332507e39cc8a7f",
+            "eventSpecificationName": "ContactStartWorkflow",
+            "eventClassificationId": "5f10475cf021306e89e1692c",
+            "eventClassificationName": "VoiceInteractions"
+          }
+        }
+      },
+      "c09d84fc-3855-56d5-aaad-ef2205c44600": {
+        "id": "c09d84fc-3855-56d5-aaad-ef2205c44600",
+        "name": "ReturningCallerAgent",
+        "group": "enum-gateway",
+        "properties": {
+          "speakingRate": "1.0",
+          "recordScripted": null,
+          "connector_name": "Webex AI Agent (Autonomous)",
+          "activityId": "62da6fe3a350ce0ccab93a04",
+          "transcript": true,
+          "volumeGain": "0.0",
+          "connector_type": null,
+          "eventName": "",
+          "configIdRadioGroup": "staticConfigId",
+          "pitch": "0.0",
+          "virtualAgentId": "",
+          "virtualAgentId:name": "",
+          "terminationDelay": 30,
+          "virtualAgentId_name": "",
+          "activityName": "ivr-virtualassistantvoice",
+          "connector:type": null,
+          "virtualAgentId:type": null,
+          "connector:name": "Webex AI Agent (Autonomous)",
+          "eventData": "",
+          "connector": "NATIVE_ADVANCED_VIRTUAL_AGENT",
+          "variableSelection": null,
+          "activityVersionNumber": 44,
+          "name": "ReturningCallerAgent",
+          "recordAutonomous": true,
+          "flowDecryptAccess": true,
+          "activityType": "core",
+          "virtualAgentId_type": null
+        }
+      },
+      "14c42bbe-270f-584f-a821-ea8167443330": {
+        "id": "14c42bbe-270f-584f-a821-ea8167443330",
+        "name": "Disconnect",
+        "group": "terminating-action",
+        "properties": {
+          "activityId": "5faa898c8bf5b65b82f0706b",
+          "activityVersionNumber": 41,
+          "name": "Disconnect",
+          "activityName": "disconnect-contact",
+          "activityType": "core"
+        }
+      }
+    },
+    "links": [
+      {
+        "id": "c3cb0c70-ca5c-5fde-abb2-2eaab688e3b9",
+        "sourceActivityId": "d6a7d37a-5aa4-5783-b62d-fb76940a9261",
+        "targetActivityId": "c09d84fc-3855-56d5-aaad-ef2205c44600",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "792b08f7-ddcc-5abb-a37c-20241e9eba5a",
+        "sourceActivityId": "c09d84fc-3855-56d5-aaad-ef2205c44600",
+        "targetActivityId": "14c42bbe-270f-584f-a821-ea8167443330",
+        "conditionExpr": "ENDED",
+        "properties": {
+          "value": "ENDED"
+        }
+      },
+      {
+        "id": "b1fd725d-e308-5854-831e-ada95b2454c1",
+        "sourceActivityId": "c09d84fc-3855-56d5-aaad-ef2205c44600",
+        "targetActivityId": "14c42bbe-270f-584f-a821-ea8167443330",
+        "conditionExpr": "ESCALATE",
+        "properties": {
+          "value": "ESCALATE"
+        }
+      },
+      {
+        "id": "071d1385-1e77-55d4-884b-d323245ee263",
+        "sourceActivityId": "c09d84fc-3855-56d5-aaad-ef2205c44600",
+        "targetActivityId": "14c42bbe-270f-584f-a821-ea8167443330",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      }
+    ]
+  },
+  "diagram": {
+    "widgets": {
+      "d6a7d37a-5aa4-5783-b62d-fb76940a9261": {
+        "id": "9aaebe35-80e3-5afc-bfaa-9b0a97bb0fb5",
+        "type": "start",
+        "widgetType": "activity",
+        "label": "NewContact",
+        "point": {
+          "x": 60,
+          "y": 120
+        },
+        "ports": [
+          {
+            "portId": "3e86f170-f6f0-5092-b952-00980e6677de",
+            "isSourcePort": false,
+            "linkId": "9f1a2516-5198-5bb4-93f5-842ff3a8c35b",
+            "type": "arrow",
+            "links": [
+              "9f1a2516-5198-5bb4-93f5-842ff3a8c35b"
+            ],
+            "properties": {
+              "x": 224.19535404841002,
+              "name": "out",
+              "y": 209.00001011160452,
+              "label": "out",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "activityId": "start",
+          "activityVersionNumber": null,
+          "name": "NewContact",
+          "activityName": "NewContact",
+          "channelType": "telephony",
+          "activityType": "logic",
+          "event": "NewContact",
+          "flowType": {
+            "eventSourceId": "5eff0e2eb10162499bc9f932",
+            "eventSourceName": "WebexContactCenter",
+            "eventSpecificationId": "5f2d02144332507e39cc8a7f",
+            "eventSpecificationName": "ContactStartWorkflow",
+            "eventClassificationId": "5f10475cf021306e89e1692c",
+            "eventClassificationName": "VoiceInteractions"
+          }
+        }
+      },
+      "c09d84fc-3855-56d5-aaad-ef2205c44600": {
+        "id": "49774a6f-79a0-5868-8b9a-9cea154d2f29",
+        "type": "enum-gateway",
+        "widgetType": "activity",
+        "label": "ReturningCallerAgent",
+        "point": {
+          "x": 375,
+          "y": 120
+        },
+        "ports": [
+          {
+            "portId": "2d13b4d6-8e1f-5927-b158-7d559af5a039",
+            "isSourcePort": false,
+            "linkId": "aa1bc846-9e6c-59e2-a496-ffd9c09e2971",
+            "type": "arrow",
+            "links": [
+              "aa1bc846-9e6c-59e2-a496-ffd9c09e2971"
+            ],
+            "properties": {
+              "x": 539.195330329314,
+              "name": "ENDED",
+              "y": 240.95309649829977,
+              "label": "ENDED",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "b709c647-e154-55f0-bae7-121ecb2a3892",
+            "isSourcePort": false,
+            "linkId": "86d4c224-58e5-5c5a-b367-8439ebf7bd09",
+            "type": "arrow",
+            "links": [
+              "86d4c224-58e5-5c5a-b367-8439ebf7bd09"
+            ],
+            "properties": {
+              "x": 539.195330329314,
+              "name": "ESCALATE",
+              "y": 274.85936324762446,
+              "label": "ESCALATE",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "73c2a2ce-24e3-5bc3-b701-dbb1b27a69a2",
+            "isSourcePort": false,
+            "linkId": "62840d45-e5f1-52fc-98f8-92ea644277c5",
+            "type": "arrow",
+            "links": [
+              "62840d45-e5f1-52fc-98f8-92ea644277c5"
+            ],
+            "properties": {
+              "x": 539.195330329314,
+              "name": "error",
+              "y": 332.76559660141965,
+              "label": "error",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "d44cee19-d97f-52a5-8640-cd0b6ef2c44b",
+            "isSourcePort": true,
+            "linkId": "9f1a2516-5198-5bb4-93f5-842ff3a8c35b",
+            "type": "arrow",
+            "links": [
+              "9f1a2516-5198-5bb4-93f5-842ff3a8c35b"
+            ],
+            "properties": {
+              "x": 364.80472396618643,
+              "name": "in",
+              "y": 134.99999120760202,
+              "label": "in",
+              "alignment": "left"
+            }
+          }
+        ],
+        "properties": {
+          "speakingRate": "1.0",
+          "recordScripted": null,
+          "connector_name": "Webex AI Agent (Autonomous)",
+          "activityId": "62da6fe3a350ce0ccab93a04",
+          "transcript": true,
+          "volumeGain": "0.0",
+          "connector_type": null,
+          "eventName": "",
+          "configIdRadioGroup": "staticConfigId",
+          "pitch": "0.0",
+          "virtualAgentId": "",
+          "virtualAgentId:name": "",
+          "terminationDelay": 30,
+          "virtualAgentId_name": "",
+          "activityName": "ivr-virtualassistantvoice",
+          "connector:type": null,
+          "virtualAgentId:type": null,
+          "connector:name": "Webex AI Agent (Autonomous)",
+          "eventData": "",
+          "connector": "NATIVE_ADVANCED_VIRTUAL_AGENT",
+          "variableSelection": null,
+          "activityVersionNumber": 44,
+          "name": "ReturningCallerAgent",
+          "recordAutonomous": true,
+          "flowDecryptAccess": true,
+          "activityType": "core",
+          "virtualAgentId_type": null
+        }
+      },
+      "14c42bbe-270f-584f-a821-ea8167443330": {
+        "id": "dc8a0138-6bb1-593c-8f32-bbae9454911d",
+        "type": "terminating-action",
+        "widgetType": "activity",
+        "label": "Disconnect",
+        "point": {
+          "x": 725,
+          "y": 120
+        },
+        "ports": [
+          {
+            "portId": "17b358e2-bc31-5f21-9d47-f2d2947ce243",
+            "isSourcePort": true,
+            "linkId": "aa1bc846-9e6c-59e2-a496-ffd9c09e2971",
+            "type": "arrow",
+            "links": [
+              "aa1bc846-9e6c-59e2-a496-ffd9c09e2971",
+              "86d4c224-58e5-5c5a-b367-8439ebf7bd09",
+              "62840d45-e5f1-52fc-98f8-92ea644277c5"
+            ],
+            "properties": {
+              "x": 714.8047308623791,
+              "name": "in",
+              "y": 132.99995083834813,
+              "label": "in",
+              "alignment": "left"
+            }
+          }
+        ],
+        "properties": {
+          "activityId": "5faa898c8bf5b65b82f0706b",
+          "activityVersionNumber": 41,
+          "name": "Disconnect",
+          "activityName": "disconnect-contact",
+          "activityType": "core"
+        }
+      },
+      "c3cb0c70-ca5c-5fde-abb2-2eaab688e3b9": {
+        "id": "9f1a2516-5198-5bb4-93f5-842ff3a8c35b",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "c4802333-cf5f-5632-8ce0-e826d7ec0f53",
+              "type": "point",
+              "x": 224.19535404841002,
+              "y": 209.00001011160452
+            },
+            {
+              "id": "8908ad2f-10b3-5d33-83d9-b90c086efa84",
+              "type": "point",
+              "x": 294.50003900729826,
+              "y": 209.00001011160452
+            },
+            {
+              "id": "9ffe3b90-ee59-5286-b77c-3fe89b996edd",
+              "type": "point",
+              "x": 294.50003900729826,
+              "y": 134.99999120760202
+            },
+            {
+              "id": "a949a67a-036f-544b-9d6d-7d6d811f6aa3",
+              "type": "point",
+              "x": 364.80472396618643,
+              "y": 134.99999120760202
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "3e86f170-f6f0-5092-b952-00980e6677de",
+          "activeWidgetId": "9aaebe35-80e3-5afc-bfaa-9b0a97bb0fb5",
+          "point": {
+            "x": 224.19535404841002,
+            "y": 209.00001011160452
+          }
+        },
+        "targetPort": {
+          "id": "d44cee19-d97f-52a5-8640-cd0b6ef2c44b",
+          "activeWidgetId": "49774a6f-79a0-5868-8b9a-9cea154d2f29",
+          "point": {
+            "x": 364.80472396618643,
+            "y": 134.99999120760202
+          }
+        }
+      },
+      "792b08f7-ddcc-5abb-a37c-20241e9eba5a": {
+        "id": "aa1bc846-9e6c-59e2-a496-ffd9c09e2971",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "6c272fca-b730-5341-b62d-cbc1b83fc8c3",
+              "type": "point",
+              "x": 539.195330329314,
+              "y": 240.95309649829977
+            },
+            {
+              "id": "d8abf673-359d-5cfc-940a-459ea69d973a",
+              "type": "point",
+              "x": 627.0000305958465,
+              "y": 240.95309649829977
+            },
+            {
+              "id": "83c6a74b-9139-56d9-8aeb-fff5d897b5bf",
+              "type": "point",
+              "x": 627.0000305958465,
+              "y": 132.99995083834813
+            },
+            {
+              "id": "a5051b93-aeed-5143-9783-687062e21c50",
+              "type": "point",
+              "x": 714.8047308623791,
+              "y": 132.99995083834813
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "2d13b4d6-8e1f-5927-b158-7d559af5a039",
+          "activeWidgetId": "49774a6f-79a0-5868-8b9a-9cea154d2f29",
+          "point": {
+            "x": 539.195330329314,
+            "y": 240.95309649829977
+          }
+        },
+        "targetPort": {
+          "id": "17b358e2-bc31-5f21-9d47-f2d2947ce243",
+          "activeWidgetId": "dc8a0138-6bb1-593c-8f32-bbae9454911d",
+          "point": {
+            "x": 714.8047308623791,
+            "y": 132.99995083834813
+          }
+        }
+      },
+      "b1fd725d-e308-5854-831e-ada95b2454c1": {
+        "id": "86d4c224-58e5-5c5a-b367-8439ebf7bd09",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "dd10dbd9-da19-57b5-94a1-a7772191ae13",
+              "type": "point",
+              "x": 539.195330329314,
+              "y": 274.85936324762446
+            },
+            {
+              "id": "157efb5e-0ab4-5388-b421-b392d2abbd30",
+              "type": "point",
+              "x": 627.0000305958465,
+              "y": 274.85936324762446
+            },
+            {
+              "id": "3c175048-9ccf-59b6-bd19-6847fafc73b0",
+              "type": "point",
+              "x": 627.0000305958465,
+              "y": 132.99995083834813
+            },
+            {
+              "id": "3cf20270-ad92-5bec-bd67-e9ddfb3d88b9",
+              "type": "point",
+              "x": 714.8047308623791,
+              "y": 132.99995083834813
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "b709c647-e154-55f0-bae7-121ecb2a3892",
+          "activeWidgetId": "49774a6f-79a0-5868-8b9a-9cea154d2f29",
+          "point": {
+            "x": 539.195330329314,
+            "y": 274.85936324762446
+          }
+        },
+        "targetPort": {
+          "id": "17b358e2-bc31-5f21-9d47-f2d2947ce243",
+          "activeWidgetId": "dc8a0138-6bb1-593c-8f32-bbae9454911d",
+          "point": {
+            "x": 714.8047308623791,
+            "y": 132.99995083834813
+          }
+        }
+      },
+      "071d1385-1e77-55d4-884b-d323245ee263": {
+        "id": "62840d45-e5f1-52fc-98f8-92ea644277c5",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "aaf34187-b287-59a0-960e-f3a480f02e78",
+              "type": "point",
+              "x": 539.195330329314,
+              "y": 332.76559660141965
+            },
+            {
+              "id": "8f344468-e328-5690-bc35-22789f2d434b",
+              "type": "point",
+              "x": 627.0000305958465,
+              "y": 332.76559660141965
+            },
+            {
+              "id": "a84d309a-edc9-5ead-b9d7-5a4b1e6350a5",
+              "type": "point",
+              "x": 627.0000305958465,
+              "y": 132.99995083834813
+            },
+            {
+              "id": "208b34b0-490f-53eb-905a-4d10434ed96b",
+              "type": "point",
+              "x": 714.8047308623791,
+              "y": 132.99995083834813
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "73c2a2ce-24e3-5bc3-b701-dbb1b27a69a2",
+          "activeWidgetId": "49774a6f-79a0-5868-8b9a-9cea154d2f29",
+          "point": {
+            "x": 539.195330329314,
+            "y": 332.76559660141965
+          }
+        },
+        "targetPort": {
+          "id": "17b358e2-bc31-5f21-9d47-f2d2947ce243",
+          "activeWidgetId": "dc8a0138-6bb1-593c-8f32-bbae9454911d",
+          "point": {
+            "x": 714.8047308623791,
+            "y": 132.99995083834813
+          }
+        }
+      }
+    },
+    "properties": {
+      "offsetX": 20,
+      "offsetY": 20,
+      "zoom": 75,
+      "gridSize": 20
+    }
+  },
+  "variableOrders": {
+    "pop-over": [
+      {
+        "name": "ani",
+        "variableSeq": "0",
+        "desktopLabel": "Phone Number"
+      },
+      {
+        "name": "dn",
+        "variableSeq": "1",
+        "desktopLabel": "DNIS"
+      },
+      {
+        "name": "virtualTeamName",
+        "variableSeq": "2",
+        "desktopLabel": "Queue Name"
+      }
+    ],
+    "interaction-panel": []
+  },
+  "flowId": "",
+  "eventFlows": {
+    "eventsMap": {
+      "GLOBAL_EVENTS": {
+        "id": "f48c07d6-fc6c-52e9-b36a-4f6b8fd53e55",
+        "name": "name",
+        "description": "description",
+        "process": {
+          "activities": {
+            "bf0b9a11-77b8-5b6e-9106-4a01e60dc1c4": {
+              "id": "bf0b9a11-77b8-5b6e-9106-4a01e60dc1c4",
+              "name": "AgentContactAssigned",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentAccepted",
+                "iconDiagram": "icon-assign-host-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5f354a0c6fb8c44e97ccb30d",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "AgentContactAssigned",
+                "name": "AgentContactAssigned",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentAccepted",
+                "activityType": "logic"
+              }
+            },
+            "6e782af5-7ec7-5fa0-8eaf-9346811bd29c": {
+              "id": "6e782af5-7ec7-5fa0-8eaf-9346811bd29c",
+              "name": "GlobalErrorHandling",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "OnGlobalError",
+                "iconDiagram": "icon-warning-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "627c0663e98eca854178bba6",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "GlobalErrorHandling",
+                "name": "GlobalErrorHandling",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "OnGlobalError",
+                "activityType": "logic"
+              }
+            },
+            "734a65ea-ce4f-55a9-add0-6b6bd9dfbe2d": {
+              "id": "734a65ea-ce4f-55a9-add0-6b6bd9dfbe2d",
+              "name": "ContactEnded",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactEnded",
+                "iconDiagram": "icon-cancel-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5f354a336fb8c44e97ccb30e",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactEnded",
+                "name": "ContactEnded",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactEnded",
+                "activityType": "logic"
+              }
+            },
+            "e04b36d2-12a5-51a9-92e6-a0b3ec6c3541": {
+              "id": "e04b36d2-12a5-51a9-92e6-a0b3ec6c3541",
+              "name": "ContactCallbackFailed",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "CallbackFailed",
+                "iconDiagram": "icon-handset-alert-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "64461525b1a88734caf6c25b",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactCallbackFailed",
+                "name": "ContactCallbackFailed",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "CallbackFailed",
+                "activityType": "logic"
+              }
+            },
+            "6dd5f9df-af59-5851-8851-a4e44405e824": {
+              "id": "6dd5f9df-af59-5851-8851-a4e44405e824",
+              "name": "ContactReservationStarted",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactReservationStarted",
+                "iconDiagram": "icon-outgoing-call-legacy_16",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "662bea23e3d8e82738b2432d",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactReservationStarted",
+                "name": "ContactReservationStarted",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactReservationStarted",
+                "activityType": "logic"
+              }
+            },
+            "18c0f757-f4a4-57b2-b59e-8d29612849fe": {
+              "id": "18c0f757-f4a4-57b2-b59e-8d29612849fe",
+              "name": "ContactPredial",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "PreDial",
+                "iconDiagram": "icon-speed-dial-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "63c914bebfee4622076922b1",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactPredial",
+                "name": "ContactPredial",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "PreDial",
+                "activityType": "logic"
+              }
+            },
+            "b3ecaed0-1f3b-55fc-9ffb-5817e60f21e5": {
+              "id": "b3ecaed0-1f3b-55fc-9ffb-5817e60f21e5",
+              "name": "FCAsk(ContactLastAgentRemoved)",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentDisconnected",
+                "iconDiagram": "icon-headset-muted-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5ffeafa86a7eff72a481c4b5",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "FCAsk(ContactLastAgentRemoved)",
+                "name": "FCAsk(ContactLastAgentRemoved)",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentDisconnected",
+                "activityType": "logic"
+              }
+            },
+            "6e69fae4-9152-52b9-b159-93e723421802": {
+              "id": "6e69fae4-9152-52b9-b159-93e723421802",
+              "name": "ContactAniUpdated",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactAniUpdated",
+                "iconDiagram": "icon-contact-card-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "97b7b425a244045d52e97fe4",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactAniUpdated",
+                "name": "ContactAniUpdated",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactAniUpdated",
+                "activityType": "logic"
+              }
+            },
+            "e791121f-4f3e-51b5-9157-e88436ebfa64": {
+              "id": "e791121f-4f3e-51b5-9157-e88436ebfa64",
+              "name": "ContactOutboundCampaignResult",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "OutboundCampaignCallResult",
+                "iconDiagram": "icon-outgoing-call-legacy-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "64b7b425b244045d52e05fe4",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactOutboundCampaignResult",
+                "name": "ContactOutboundCampaignResult",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "OutboundCampaignCallResult",
+                "activityType": "logic"
+              }
+            },
+            "8ccd50ba-8179-59fb-8d4d-b5ccf34ad854": {
+              "id": "8ccd50ba-8179-59fb-8d4d-b5ccf34ad854",
+              "name": "AgentOfferContact",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentOffered",
+                "iconDiagram": "icon-assign-privilege-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "637da544c02b556cf406d192",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "AgentOfferContact",
+                "name": "AgentOfferContact",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentOffered",
+                "activityType": "logic"
+              }
+            }
+          },
+          "links": []
+        },
+        "onEvents": {
+          "AgentContactAssigned": "bf0b9a11-77b8-5b6e-9106-4a01e60dc1c4",
+          "GlobalErrorHandling": "6e782af5-7ec7-5fa0-8eaf-9346811bd29c",
+          "ContactEnded": "734a65ea-ce4f-55a9-add0-6b6bd9dfbe2d",
+          "ContactCallbackFailed": "e04b36d2-12a5-51a9-92e6-a0b3ec6c3541",
+          "ContactReservationStarted": "6dd5f9df-af59-5851-8851-a4e44405e824",
+          "ContactPredial": "18c0f757-f4a4-57b2-b59e-8d29612849fe",
+          "FCAsk(ContactLastAgentRemoved)": "b3ecaed0-1f3b-55fc-9ffb-5817e60f21e5",
+          "ContactAniUpdated": "6e69fae4-9152-52b9-b159-93e723421802",
+          "ContactOutboundCampaignResult": "e791121f-4f3e-51b5-9157-e88436ebfa64",
+          "AgentOfferContact": "8ccd50ba-8179-59fb-8d4d-b5ccf34ad854"
+        },
+        "diagram": {
+          "widgets": {
+            "bf0b9a11-77b8-5b6e-9106-4a01e60dc1c4": {
+              "id": "fab2a6dc-dbd8-5ad6-a451-5a58e6fefd4f",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "AgentContactAssigned",
+              "point": {
+                "x": 50,
+                "y": 940
+              },
+              "ports": [
+                {
+                  "portId": "3c3ee695-ab9d-5789-8497-c3084f201e0d",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 215.1953125,
+                    "name": "out",
+                    "y": 954,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentAccepted",
+                "iconDiagram": "icon-assign-host-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5f354a0c6fb8c44e97ccb30d",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "AgentContactAssigned",
+                "name": "AgentContactAssigned",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentAccepted",
+                "activityType": "logic"
+              }
+            },
+            "6e782af5-7ec7-5fa0-8eaf-9346811bd29c": {
+              "id": "861538d1-2b6b-5448-b220-61866bf769f3",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "GlobalErrorHandling",
+              "point": {
+                "x": 330,
+                "y": 940
+              },
+              "ports": [
+                {
+                  "portId": "2c2447fc-1dde-57cd-85d9-666c789b8272",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 495.1953125,
+                    "name": "out",
+                    "y": 954,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "OnGlobalError",
+                "iconDiagram": "icon-warning-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "627c0663e98eca854178bba6",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "GlobalErrorHandling",
+                "name": "GlobalErrorHandling",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "OnGlobalError",
+                "activityType": "logic"
+              }
+            },
+            "734a65ea-ce4f-55a9-add0-6b6bd9dfbe2d": {
+              "id": "733119c0-4ce8-5e9d-b949-695fe7424175",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactEnded",
+              "point": {
+                "x": 610,
+                "y": 940
+              },
+              "ports": [
+                {
+                  "portId": "050b7fc0-3f63-52f9-b0b0-d5f24b236492",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 775.1953125,
+                    "name": "out",
+                    "y": 954,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactEnded",
+                "iconDiagram": "icon-cancel-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5f354a336fb8c44e97ccb30e",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactEnded",
+                "name": "ContactEnded",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactEnded",
+                "activityType": "logic"
+              }
+            },
+            "e04b36d2-12a5-51a9-92e6-a0b3ec6c3541": {
+              "id": "984b7d70-93be-5091-9d6d-3bc8c8daad3d",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactCallbackFailed",
+              "point": {
+                "x": 890,
+                "y": 940
+              },
+              "ports": [
+                {
+                  "portId": "e9d573c6-1d77-55fc-b3e2-ec4422264877",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 1055.1953125,
+                    "name": "out",
+                    "y": 954,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "CallbackFailed",
+                "iconDiagram": "icon-handset-alert-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "64461525b1a88734caf6c25b",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactCallbackFailed",
+                "name": "ContactCallbackFailed",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "CallbackFailed",
+                "activityType": "logic"
+              }
+            },
+            "6dd5f9df-af59-5851-8851-a4e44405e824": {
+              "id": "65ac383d-e87f-5071-a834-68597aceb441",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactReservationStarted",
+              "point": {
+                "x": 50,
+                "y": 1180
+              },
+              "ports": [
+                {
+                  "portId": "c722f9bd-6da2-5daa-8020-1c0462a50177",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 215.1953125,
+                    "name": "out",
+                    "y": 1194,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactReservationStarted",
+                "iconDiagram": "icon-outgoing-call-legacy_16",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "662bea23e3d8e82738b2432d",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactReservationStarted",
+                "name": "ContactReservationStarted",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactReservationStarted",
+                "activityType": "logic"
+              }
+            },
+            "18c0f757-f4a4-57b2-b59e-8d29612849fe": {
+              "id": "bfe19549-8705-57e4-83c3-a352fc55c81e",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactPredial",
+              "point": {
+                "x": 330,
+                "y": 1180
+              },
+              "ports": [
+                {
+                  "portId": "c1e35cf9-3c35-5d15-9148-9af2cff7566a",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 495.1953125,
+                    "name": "out",
+                    "y": 1194,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "PreDial",
+                "iconDiagram": "icon-speed-dial-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "63c914bebfee4622076922b1",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactPredial",
+                "name": "ContactPredial",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "PreDial",
+                "activityType": "logic"
+              }
+            },
+            "b3ecaed0-1f3b-55fc-9ffb-5817e60f21e5": {
+              "id": "895c67f4-cab0-502b-bf0b-1c30560cd1b1",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "FCAsk(ContactLastAgentRemoved)",
+              "point": {
+                "x": 610,
+                "y": 1180
+              },
+              "ports": [
+                {
+                  "portId": "2516ae33-bf0f-5fee-b100-aab9df1b9a19",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 775.1953125,
+                    "name": "out",
+                    "y": 1194,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentDisconnected",
+                "iconDiagram": "icon-headset-muted-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5ffeafa86a7eff72a481c4b5",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "FCAsk(ContactLastAgentRemoved)",
+                "name": "FCAsk(ContactLastAgentRemoved)",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentDisconnected",
+                "activityType": "logic"
+              }
+            },
+            "6e69fae4-9152-52b9-b159-93e723421802": {
+              "id": "df7e7442-db22-5db4-99de-0777a04ebbee",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactAniUpdated",
+              "point": {
+                "x": 890,
+                "y": 1180
+              },
+              "ports": [
+                {
+                  "portId": "6d940f92-0172-56ae-9dfa-4e309094f952",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 1055.1953125,
+                    "name": "out",
+                    "y": 1194,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactAniUpdated",
+                "iconDiagram": "icon-contact-card-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "97b7b425a244045d52e97fe4",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactAniUpdated",
+                "name": "ContactAniUpdated",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactAniUpdated",
+                "activityType": "logic"
+              }
+            },
+            "e791121f-4f3e-51b5-9157-e88436ebfa64": {
+              "id": "e1df9cfb-c5f2-5035-937f-44deaa469d5a",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactOutboundCampaignResult",
+              "point": {
+                "x": 50,
+                "y": 1420
+              },
+              "ports": [
+                {
+                  "portId": "a86eceb9-5956-504a-b43d-c3624462c6dc",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 215.1953125,
+                    "name": "out",
+                    "y": 1434,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "OutboundCampaignCallResult",
+                "iconDiagram": "icon-outgoing-call-legacy-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "64b7b425b244045d52e05fe4",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactOutboundCampaignResult",
+                "name": "ContactOutboundCampaignResult",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "OutboundCampaignCallResult",
+                "activityType": "logic"
+              }
+            },
+            "8ccd50ba-8179-59fb-8d4d-b5ccf34ad854": {
+              "id": "6a245048-d86d-5d91-a280-db91f0995fab",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "AgentOfferContact",
+              "point": {
+                "x": 330,
+                "y": 1420
+              },
+              "ports": [
+                {
+                  "portId": "1ef6ec82-3bfb-51f7-b681-88bc6d8a3e67",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 495.1953125,
+                    "name": "out",
+                    "y": 1434,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentOffered",
+                "iconDiagram": "icon-assign-privilege-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "637da544c02b556cf406d192",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "AgentOfferContact",
+                "name": "AgentOfferContact",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentOffered",
+                "activityType": "logic"
+              }
+            }
+          },
+          "properties": {
+            "offsetX": 20,
+            "offsetY": 20,
+            "zoom": 75,
+            "gridSize": 20
+          }
+        }
+      }
+    },
+    "properties": {
+      "zoom": 100,
+      "__typename": "EventFlowProperties"
+    },
+    "__typename": "EventFlowMap"
+  },
+  "runtimeVariables": [],
+  "validating": false,
+  "persist": true,
+  "validationResults": [],
+  "createdBy": "",
+  "createdDate": "",
+  "lastModifiedBy": "",
+  "lastModifiedDate": "",
+  "settings": [
+    {
+      "name": "flowDecryptAccess",
+      "value": "true",
+      "type": "BOOLEAN",
+      "group": "decryption",
+      "__typename": "FlowVersionSetting"
+    }
+  ],
+  "flowOutcome": null,
+  "associatedChannels": [],
+  "__typename": "FlowVersionExport"
+}

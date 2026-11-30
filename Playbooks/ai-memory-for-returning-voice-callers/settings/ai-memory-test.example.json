@@ -1,0 +1,74 @@
+{
+  "purpose": "Configuration reference for an authorized AI Memory test",
+  "agent": {
+    "type": "Webex AI Agent (Autonomous)",
+    "published_agent_id": null,
+    "locale": "en-US",
+    "enable_transcription": true,
+    "check_target_engine_eligibility": true,
+    "instructions": [
+      "Use a relevant remembered preference to skip a repeated question or propose the next helpful step.",
+      "Let the caller’s latest correction take priority. Ask one brief clarification if the preference is uncertain.",
+      "Use normal intake if no preference is available. Do not invent a remembered preference.",
+      "Use the authorized source for current terms. Memory does not authorize a transaction."
+    ]
+  },
+  "journey": {
+    "confirm_regional_entitlement": true,
+    "enable_on_approved_test_tenant": true,
+    "historical_seeding": "future-only",
+    "routing_identity": "same verified test customer identity on call one and call two",
+    "desktop_team_with_customer_journey": null
+  },
+  "outbound_campaign": {
+    "capture": {
+      "source_on_tested_original_leg": "NewContact.DNIS",
+      "check_source_against": "Original called number in the campaign record",
+      "before": "GoTo Entry Point",
+      "cad_variable": "outbound_customer_phone",
+      "type": "STRING",
+      "make_agent_viewable": true,
+      "match_journey_alias_format": true
+    },
+    "desktop_widget_fragment": {
+      "comp": "customer-journey-widget",
+      "attributes": {
+        "cad-variable-lookup": "outbound_customer_phone"
+      },
+      "properties": {
+        "interactionData": "$STORE.agentContact.taskSelected"
+      }
+    },
+    "verify_separately": {
+      "desktop": "Confirm the expected profile and prior interaction after the rep accepts.",
+      "ai_agent": "Confirm incoming AI Memory in Studio and spoken use before the caller repeats the preference.",
+      "new_outbound_insight": "Complete a transcribed outbound call with a new synthetic preference. Verify the resulting insight and its source interaction on the called customer's profile before testing recall."
+    }
+  },
+  "calls": [
+    {
+      "scenario": "capture",
+      "identity": "sample-test-identity-a",
+      "caller_utterance": "I prefer the lowest monthly payment, even if the deductible is a little higher.",
+      "expect": "After the call ends, verify a new insight on that customer profile."
+    },
+    {
+      "scenario": "recall",
+      "identity": "sample-test-identity-a",
+      "caller_utterance": "Is there a better option for me?",
+      "expect": "The AI agent uses the earlier preference before the caller repeats it."
+    },
+    {
+      "scenario": "correction",
+      "identity": "sample-test-identity-a",
+      "caller_utterance": "I care more about a lower deductible now.",
+      "expect": "The AI follows the current correction."
+    },
+    {
+      "scenario": "identity isolation",
+      "identity": "sample-test-identity-b",
+      "caller_utterance": "What options are available?",
+      "expect": "The prior caller’s preference is absent."
+    }
+  ]
+}
