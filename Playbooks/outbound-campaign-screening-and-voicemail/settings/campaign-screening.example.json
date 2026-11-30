@@ -1,0 +1,67 @@
+{
+  "purpose": "Configuration reference for an isolated Webex IVR campaign smoke test",
+  "configure_in": "Campaign Manager, Control Hub, and Flow Designer",
+  "dialer_mode": "Predictive IVR",
+  "dialer_baseline": {
+    "call_progress_analysis_enabled": true,
+    "answering_machine_detection_enabled": true,
+    "terminating_tone_detection_enabled": true,
+    "minimum_silence_ms": 608,
+    "call_analysis_period_ms": 2500,
+    "minimum_valid_speech_ms": 112,
+    "max_time_analysis_ms": 3000,
+    "max_terminating_tone_analysis_ms": 4000,
+    "note": "Lab baseline for comparison. Verify tenant constraints and tune one setting at a time."
+  },
+  "target_bindings": {
+    "outdial_ani": null,
+    "outdial_entry_point": null,
+    "result_flow_version_label": "Test",
+    "voice_treatment_entry_point": null,
+    "tts_connector": "Cisco Cloud Text-to-Speech",
+    "approved_test_callee": null,
+    "approved_callback_number": null
+  },
+  "expected_routes": {
+    "AMD": [
+      "PlayVoicemail",
+      "Disconnect"
+    ],
+    "LIVE_VOICE": [
+      "GoToTreatment"
+    ],
+    "ABANDONED": [
+      "Disconnect"
+    ],
+    "other": [
+      "Disconnect"
+    ]
+  },
+  "test_attempts": [
+    {
+      "scenario": "direct pickup",
+      "verify": [
+        "dialer classification",
+        "first audible agent greeting"
+      ]
+    },
+    {
+      "scenario": "screen first, then answer",
+      "verify": [
+        "handset display",
+        "dialer classification",
+        "generic screening response",
+        "continuation after pickup"
+      ]
+    },
+    {
+      "scenario": "voicemail",
+      "verify": [
+        "AMD branch",
+        "complete handset recording",
+        "callback number",
+        "disconnect"
+      ]
+    }
+  ]
+}

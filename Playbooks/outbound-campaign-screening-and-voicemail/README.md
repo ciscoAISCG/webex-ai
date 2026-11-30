@@ -19,7 +19,18 @@ Use this pattern for a Webex outbound IVR campaign with an approved callback use
 - Campaign Manager access, an isolated test campaign, an eligible Outdial ANI, an outdial entry point, and authorized test contacts.
 - Flow Designer access, a published campaign result flow, a treatment entry point and voice flow, and a published AI agent. Map the rep queue if the agent can escalate.
 - A test phone on which you can control call screening, answer calls normally, and replay saved voicemail. Keep the test ANI unsaved for the unknown-caller case.
+- On the test iPhone, verify **Settings → Apps → Phone → Screen Unknown Callers → Ask Reason for Calling** before the screened attempt. Record whether the handset actually displays the screening banner.
 - An approved callback number, message, contact list, and applicable outreach and recording settings.
+
+## Import and test samples
+
+- [Flow Designer export](exports/campaign-result-voicemail.json) contains the campaign-result flow, including the CPA case, AMD voicemail branch, and live-answer GoTo.
+- [Campaign configuration example](settings/campaign-screening.example.json) records the test dialer settings, required bindings, and expected results. Use it as a setup reference in Campaign Manager.
+
+1. In Control Hub, go to **Contact Center → Customer Experience → Flows → Manage flows → Import**. Import the export as a new draft in a test tenant. Review the **Outbound Campaign Call Result** event in Flow Designer.
+2. Open **GoToTreatment** and select a local voice treatment entry point. Its voice flow should already route to the test AI agent. Recheck the **PlayVoicemail** TTS connector and replace the fictional callback number with your approved test callback number.
+3. Validate and publish a test version of the campaign result flow. Bind the outbound entry point to that version. In Campaign Manager, select the entry point and a test Outdial ANI. Keep the calling list limited to an approved test handset.
+4. Run the validation cases below. Verify the actual phone result and the Webex branch on the same attempt. The exported sample was checked offline. Native validation and handset verification are required in the target tenant.
 
 ## Architecture and flow
 
@@ -41,6 +52,7 @@ flowchart LR
 3. **Handle detected voicemail in the campaign result flow.** Under **Event flows → OutboundCampaignCallResult**, keep the live-voice result mapped to the treatment entry point. Route AMD to **Play Message**, then **Disconnect Contact** on completion and on the supported error path. Check the rest of the outcome mappings and keep busy, no-answer, and error handling explicit. Publish and read back the selected flow version.
 4. **Prepare the message.** State the business name, a general reason for calling, and the callback number. Use a short recording or text-to-speech message. Replay the saved voicemail to confirm that the opening and every digit survive tone detection and playback.
 5. **Handle screening on the live path.** Verify what the selected engine can observe before its first utterance. If there is a reliable screening signal, give only the business name and general purpose, wait for the human, and then personalize after the appropriate identity check. If the opening can reach screening without a reliable signal, use a privacy-safe opening and move personalization to the confirmed conversation. Preserve the intended direct-pickup experience in the regression test.
+6. **Verify the GoTo boundary.** Keep the virtual agent, fulfillment, and rep queue in the treatment flow if they can run there. Match variable names and types across **GoTo Entry Point**, and verify the exact treatment version it resolves to. Keep both flows free of JSON-typed flow variables. When structured context is needed, serialize the declared fields into a String and verify the receiving flow reads it. On a fresh live-answer test, confirm that the treatment starts before checking the greeting.
 
 Example opening for an automated prompt. “This is the Acme service team calling about a request made on our website.” Example voicemail. “This is the Acme service team following up on a recent request. Please call our service line when convenient. Thank you.” Add the approved callback number before deployment.
 
