@@ -1,0 +1,4277 @@
+{
+  "orgId": "",
+  "version": 1,
+  "id": "",
+  "flowType": "FLOW",
+  "name": "Sample Voice Confirmation Channel Test",
+  "description": "Controlled test harness for individual native SMS and email channel results. All sends are disabled by default.",
+  "comment": "",
+  "variables": [
+    {
+      "name": "fixture_enabled",
+      "description": "fixture_enabled",
+      "id": "",
+      "type": "BOOLEAN",
+      "value": "false",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    },
+    {
+      "name": "requested_reference",
+      "description": "requested_reference",
+      "id": "",
+      "type": "STRING",
+      "value": "DEMO-1024",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    },
+    {
+      "name": "trusted_reference",
+      "description": "trusted_reference",
+      "id": "",
+      "type": "STRING",
+      "value": "DEMO-1024",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    },
+    {
+      "name": "email_approved",
+      "description": "email_approved",
+      "id": "",
+      "type": "BOOLEAN",
+      "value": "false",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    },
+    {
+      "name": "sms_approved",
+      "description": "sms_approved",
+      "id": "",
+      "type": "BOOLEAN",
+      "value": "false",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    },
+    {
+      "name": "email_recipient",
+      "description": "email_recipient",
+      "id": "",
+      "type": "STRING",
+      "value": "",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    },
+    {
+      "name": "sms_destination",
+      "description": "sms_destination",
+      "id": "",
+      "type": "STRING",
+      "value": "",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    },
+    {
+      "name": "email_status",
+      "description": "email_status",
+      "id": "",
+      "type": "STRING",
+      "value": "not_requested",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    },
+    {
+      "name": "sms_status",
+      "description": "sms_status",
+      "id": "",
+      "type": "STRING",
+      "value": "not_requested",
+      "isSecure": false,
+      "isCAD": false,
+      "desktopLabel": "",
+      "isAgentEditable": false,
+      "source": "",
+      "isReportable": false,
+      "overwrite": false,
+      "isExternalized": false,
+      "resourceType": "",
+      "__typename": "UIUserVariable"
+    }
+  ],
+  "process": {
+    "activities": {
+      "490b76f2-b67a-5e78-8b61-c96525d771b8": {
+        "id": "490b76f2-b67a-5e78-8b61-c96525d771b8",
+        "name": "NewContact",
+        "group": "start",
+        "properties": {
+          "activityId": "start",
+          "activityVersionNumber": null,
+          "name": "NewContact",
+          "activityName": "NewContact",
+          "channelType": "telephony",
+          "activityType": "logic",
+          "event": "NewContact",
+          "flowType": {
+            "eventSourceId": "5eff0e2eb10162499bc9f932",
+            "eventSourceName": "WebexContactCenter",
+            "eventSpecificationId": "5f2d02144332507e39cc8a7f",
+            "eventSpecificationName": "ContactStartWorkflow",
+            "eventClassificationId": "5f10475cf021306e89e1692c",
+            "eventClassificationName": "VoiceInteractions"
+          }
+        }
+      },
+      "ed8dc42d-0e8e-5d03-a989-19a1309fcfa0": {
+        "id": "ed8dc42d-0e8e-5d03-a989-19a1309fcfa0",
+        "name": "CheckEmailApproval",
+        "group": "enum-gateway",
+        "properties": {
+          "activityId": "condition-activity",
+          "expression": "{{fixture_enabled == true and requested_reference == trusted_reference and trusted_reference == 'DEMO-1024' and email_approved == true and email_status == 'not_requested' and email_recipient != null and (email_recipient | length) > 3 and (email_recipient | split('@') | length) == 2}}",
+          "activityVersionNumber": null,
+          "name": "CheckEmailApproval",
+          "activityName": "condition-activity",
+          "flowDecryptAccess": true,
+          "activityType": "logic"
+        }
+      },
+      "61fc309a-fc04-5140-876d-d51d36f561fe": {
+        "id": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "name": "CheckSMSApproval",
+        "group": "enum-gateway",
+        "properties": {
+          "activityId": "condition-activity",
+          "expression": "{{fixture_enabled == true and requested_reference == trusted_reference and trusted_reference == 'DEMO-1024' and sms_approved == true and sms_status == 'not_requested' and sms_destination != null and (sms_destination | length) >= 11 and (sms_destination | length) <= 16}}",
+          "activityVersionNumber": null,
+          "name": "CheckSMSApproval",
+          "activityName": "condition-activity",
+          "flowDecryptAccess": true,
+          "activityType": "logic"
+        }
+      },
+      "b63a2828-630b-57bb-813d-e901690a4d87": {
+        "id": "b63a2828-630b-57bb-813d-e901690a4d87",
+        "name": "SendConfirmationEmail",
+        "group": "action",
+        "properties": {
+          "waitFor:name": "Submitted to gateway",
+          "attachments": [],
+          "subject": "Test confirmation {{trusted_reference}}",
+          "description": "Submit a synthetic confirmation to a controlled inbox.",
+          "entryPointId:name": "",
+          "activityId": "6a6c36345870450e03dc6dc0",
+          "toRecipients": "{{email_recipient}}",
+          "senderName": "Example Service",
+          "entryPointType": "static",
+          "entryPointId_name": "",
+          "entryPointId": "",
+          "fallbackText": "Test confirmation {{trusted_reference}}.",
+          "waitFor": "submitted",
+          "activityName": "SendEmail",
+          "appendToTranscript": false,
+          "waitForTimeoutSeconds": 15,
+          "waitFor_name": "Submitted to gateway",
+          "outputVariableArray": null,
+          "activityVersionNumber": 6,
+          "bccRecipients": null,
+          "name": "SendConfirmationEmail",
+          "ccRecipients": null,
+          "entryPointVariable": null,
+          "flowDecryptAccess": true,
+          "activityType": "core",
+          "messageContent": "<p>Test confirmation {{trusted_reference}}.</p>"
+        }
+      },
+      "594a5d63-0ace-583c-8c67-3c92b4f7f947": {
+        "id": "594a5d63-0ace-583c-8c67-3c92b4f7f947",
+        "name": "SendConfirmationSMS",
+        "group": "action",
+        "properties": {
+          "waitFor:name": "Submitted to gateway",
+          "description": "Submit a synthetic confirmation to a controlled handset.",
+          "entryPointId:name": "",
+          "activityId": "6a6c36345870450e03dc6dc2",
+          "messageType": "text",
+          "messageType:name": "Text",
+          "entryPointType": "static",
+          "entryPointId_name": "",
+          "entryPointId": "",
+          "waitFor": "submitted",
+          "activityName": "SendSMS",
+          "appendToTranscript": false,
+          "waitForTimeoutSeconds": 15,
+          "destinationNumber": "{{sms_destination}}",
+          "waitFor_name": "Submitted to gateway",
+          "outputVariableArray": null,
+          "messageType_name": "Text",
+          "activityVersionNumber": 6,
+          "name": "SendConfirmationSMS",
+          "entryPointVariable": null,
+          "flowDecryptAccess": true,
+          "activityType": "core",
+          "messageContent": "Example Service test confirmation {{trusted_reference}}."
+        }
+      },
+      "1dd7a56a-6e7a-57d9-9c4c-27737be1538f": {
+        "id": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "name": "Disconnect",
+        "group": "terminating-action",
+        "properties": {
+          "activityId": "5faa898c8bf5b65b82f0706b",
+          "activityVersionNumber": 41,
+          "name": "Disconnect",
+          "activityName": "disconnect-contact",
+          "activityType": "core"
+        }
+      },
+      "f9fda09a-aef5-5d35-9cdf-c5c454ab7590": {
+        "id": "f9fda09a-aef5-5d35-9cdf-c5c454ab7590",
+        "name": "EmailSubmitted",
+        "group": "set-variable",
+        "properties": {
+          "srcVariable": "email_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "submitted",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "EmailSubmitted",
+          "setTo": "set-to-literal",
+          "expr": "submitted",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "submitted",
+              "literal": "submitted",
+              "srcVariable": "email_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "1994430d-f713-5024-a1d9-70ccf4b1acc9": {
+        "id": "1994430d-f713-5024-a1d9-70ccf4b1acc9",
+        "name": "SMSSubmitted",
+        "group": "set-variable",
+        "properties": {
+          "srcVariable": "sms_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "submitted",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "SMSSubmitted",
+          "setTo": "set-to-literal",
+          "expr": "submitted",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "submitted",
+              "literal": "submitted",
+              "srcVariable": "sms_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "e476049f-ff58-5f05-9756-50b0a24f3011": {
+        "id": "e476049f-ff58-5f05-9756-50b0a24f3011",
+        "name": "EmailFailed",
+        "group": "set-variable",
+        "properties": {
+          "srcVariable": "email_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "failed",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "EmailFailed",
+          "setTo": "set-to-literal",
+          "expr": "failed",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "failed",
+              "literal": "failed",
+              "srcVariable": "email_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "7db7c95b-fe11-5bec-bd54-5d11e43d1e74": {
+        "id": "7db7c95b-fe11-5bec-bd54-5d11e43d1e74",
+        "name": "SMSFailed",
+        "group": "set-variable",
+        "properties": {
+          "srcVariable": "sms_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "failed",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "SMSFailed",
+          "setTo": "set-to-literal",
+          "expr": "failed",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "failed",
+              "literal": "failed",
+              "srcVariable": "sms_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "7ee0ceca-6733-5ab8-beb0-e90b3cea3f29": {
+        "id": "7ee0ceca-6733-5ab8-beb0-e90b3cea3f29",
+        "name": "EmailUnknown",
+        "group": "set-variable",
+        "properties": {
+          "srcVariable": "email_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "unknown",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "EmailUnknown",
+          "setTo": "set-to-literal",
+          "expr": "unknown",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "unknown",
+              "literal": "unknown",
+              "srcVariable": "email_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "4594e5c2-d584-5f56-8267-8af9b119cd06": {
+        "id": "4594e5c2-d584-5f56-8267-8af9b119cd06",
+        "name": "SMSUnknown",
+        "group": "set-variable",
+        "properties": {
+          "srcVariable": "sms_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "unknown",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "SMSUnknown",
+          "setTo": "set-to-literal",
+          "expr": "unknown",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "unknown",
+              "literal": "unknown",
+              "srcVariable": "sms_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "cf278b72-9d65-5abd-b289-3d5865314be7": {
+        "id": "cf278b72-9d65-5abd-b289-3d5865314be7",
+        "name": "MarkEmailAttempt",
+        "group": "set-variable",
+        "properties": {
+          "srcVariable": "email_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "unknown",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "MarkEmailAttempt",
+          "setTo": "set-to-literal",
+          "expr": "unknown",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "unknown",
+              "literal": "unknown",
+              "srcVariable": "email_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "0932426a-083d-58bc-8ebb-cc8b05b512b5": {
+        "id": "0932426a-083d-58bc-8ebb-cc8b05b512b5",
+        "name": "MarkSMSAttempt",
+        "group": "set-variable",
+        "properties": {
+          "srcVariable": "sms_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "unknown",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "MarkSMSAttempt",
+          "setTo": "set-to-literal",
+          "expr": "unknown",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "unknown",
+              "literal": "unknown",
+              "srcVariable": "sms_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      }
+    },
+    "links": [
+      {
+        "id": "d29e9cfd-de39-50ff-bf7c-6d082a9dc9c8",
+        "sourceActivityId": "b63a2828-630b-57bb-813d-e901690a4d87",
+        "targetActivityId": "f9fda09a-aef5-5d35-9cdf-c5c454ab7590",
+        "conditionExpr": "default",
+        "properties": {
+          "value": "default"
+        }
+      },
+      {
+        "id": "53f3e60f-31d8-5798-af70-1efb796234a0",
+        "sourceActivityId": "f9fda09a-aef5-5d35-9cdf-c5c454ab7590",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "f5f7640a-2fa8-5ed7-96cc-6d12bd7011db",
+        "sourceActivityId": "f9fda09a-aef5-5d35-9cdf-c5c454ab7590",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "81dbb46d-25fa-53eb-9c3e-75d931e42c4e",
+        "sourceActivityId": "594a5d63-0ace-583c-8c67-3c92b4f7f947",
+        "targetActivityId": "1994430d-f713-5024-a1d9-70ccf4b1acc9",
+        "conditionExpr": "default",
+        "properties": {
+          "value": "default"
+        }
+      },
+      {
+        "id": "000a20b0-b7e7-5435-8eb8-2f56eb083336",
+        "sourceActivityId": "1994430d-f713-5024-a1d9-70ccf4b1acc9",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "bedafc7d-a398-5f5c-ac1d-acffa66c7445",
+        "sourceActivityId": "1994430d-f713-5024-a1d9-70ccf4b1acc9",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "5b1cff6d-aa5b-58f5-beca-4a6493eb0eef",
+        "sourceActivityId": "b63a2828-630b-57bb-813d-e901690a4d87",
+        "targetActivityId": "e476049f-ff58-5f05-9756-50b0a24f3011",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "0ddf4f70-d028-58e6-89e0-c2b62afa4a06",
+        "sourceActivityId": "e476049f-ff58-5f05-9756-50b0a24f3011",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "ca9c02a2-31d1-522c-8d5e-f58d369bb9f6",
+        "sourceActivityId": "e476049f-ff58-5f05-9756-50b0a24f3011",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "2cf14e71-0824-5600-96af-209a1428cd13",
+        "sourceActivityId": "594a5d63-0ace-583c-8c67-3c92b4f7f947",
+        "targetActivityId": "7db7c95b-fe11-5bec-bd54-5d11e43d1e74",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "26b294e2-1c7b-50df-a31d-746c85c2e706",
+        "sourceActivityId": "7db7c95b-fe11-5bec-bd54-5d11e43d1e74",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "3394fc4c-195e-5425-9a88-80ac17891209",
+        "sourceActivityId": "7db7c95b-fe11-5bec-bd54-5d11e43d1e74",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "29ef2255-edcc-581b-b79d-635a6e448197",
+        "sourceActivityId": "b63a2828-630b-57bb-813d-e901690a4d87",
+        "targetActivityId": "7ee0ceca-6733-5ab8-beb0-e90b3cea3f29",
+        "conditionExpr": "timeout",
+        "properties": {
+          "value": "timeout"
+        }
+      },
+      {
+        "id": "96bfdc63-cc12-5210-b737-ceac082b42fc",
+        "sourceActivityId": "7ee0ceca-6733-5ab8-beb0-e90b3cea3f29",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "eea49536-6829-513a-bd5c-937198ba6336",
+        "sourceActivityId": "7ee0ceca-6733-5ab8-beb0-e90b3cea3f29",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "53f2adc0-9e74-5f96-88f5-5970fab2bbe6",
+        "sourceActivityId": "594a5d63-0ace-583c-8c67-3c92b4f7f947",
+        "targetActivityId": "4594e5c2-d584-5f56-8267-8af9b119cd06",
+        "conditionExpr": "timeout",
+        "properties": {
+          "value": "timeout"
+        }
+      },
+      {
+        "id": "06e11dd9-154a-59cd-8564-54341453bf85",
+        "sourceActivityId": "4594e5c2-d584-5f56-8267-8af9b119cd06",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "db8470c9-bcd0-59e8-93ba-7d5c00e02035",
+        "sourceActivityId": "4594e5c2-d584-5f56-8267-8af9b119cd06",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "51adb337-082e-5763-ad2f-57af2e867084",
+        "sourceActivityId": "ed8dc42d-0e8e-5d03-a989-19a1309fcfa0",
+        "targetActivityId": "cf278b72-9d65-5abd-b289-3d5865314be7",
+        "conditionExpr": "true",
+        "properties": {
+          "value": "true"
+        }
+      },
+      {
+        "id": "c0ec8b34-d71c-5fb0-ac55-95f3dfa7bd4b",
+        "sourceActivityId": "cf278b72-9d65-5abd-b289-3d5865314be7",
+        "targetActivityId": "b63a2828-630b-57bb-813d-e901690a4d87",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "2badfb66-f75e-54fa-a2ea-e7d036f0c61b",
+        "sourceActivityId": "ed8dc42d-0e8e-5d03-a989-19a1309fcfa0",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "false",
+        "properties": {
+          "value": "false"
+        }
+      },
+      {
+        "id": "1c307d3e-c75e-54b0-a8f5-710898c536e6",
+        "sourceActivityId": "ed8dc42d-0e8e-5d03-a989-19a1309fcfa0",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "41f4bf92-0aea-55d0-a057-8ac635ed17f5",
+        "sourceActivityId": "cf278b72-9d65-5abd-b289-3d5865314be7",
+        "targetActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "db71aba7-1ef8-553a-a1f2-8485a2a27f10",
+        "sourceActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "targetActivityId": "0932426a-083d-58bc-8ebb-cc8b05b512b5",
+        "conditionExpr": "true",
+        "properties": {
+          "value": "true"
+        }
+      },
+      {
+        "id": "f8f2b60e-dd76-5e00-b549-33d44fda9f26",
+        "sourceActivityId": "0932426a-083d-58bc-8ebb-cc8b05b512b5",
+        "targetActivityId": "594a5d63-0ace-583c-8c67-3c92b4f7f947",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      },
+      {
+        "id": "b3f996c8-34bb-5520-bfbb-b8fc5a9ee101",
+        "sourceActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "false",
+        "properties": {
+          "value": "false"
+        }
+      },
+      {
+        "id": "5ec7ffcb-7b92-5ef0-92a8-3108ef388f73",
+        "sourceActivityId": "61fc309a-fc04-5140-876d-d51d36f561fe",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "6286327d-572e-5ced-9ef7-23b95f9149be",
+        "sourceActivityId": "0932426a-083d-58bc-8ebb-cc8b05b512b5",
+        "targetActivityId": "1dd7a56a-6e7a-57d9-9c4c-27737be1538f",
+        "conditionExpr": "error",
+        "properties": {
+          "value": "error"
+        }
+      },
+      {
+        "id": "4cafb96c-90e0-5f5d-bd69-dee44be8029e",
+        "sourceActivityId": "490b76f2-b67a-5e78-8b61-c96525d771b8",
+        "targetActivityId": "ed8dc42d-0e8e-5d03-a989-19a1309fcfa0",
+        "conditionExpr": "out",
+        "properties": {
+          "value": "out"
+        }
+      }
+    ]
+  },
+  "diagram": {
+    "widgets": {
+      "490b76f2-b67a-5e78-8b61-c96525d771b8": {
+        "id": "c2ece11f-2143-5617-a30e-3f0ff06adc9d",
+        "type": "start",
+        "widgetType": "activity",
+        "label": "NewContact",
+        "point": {
+          "x": 60,
+          "y": 250
+        },
+        "ports": [
+          {
+            "portId": "ff25284a-8f67-535e-b029-42e94724aa20",
+            "isSourcePort": false,
+            "linkId": "23fcd1be-6445-5439-bdea-3608efecd8a2",
+            "type": "arrow",
+            "links": [
+              "23fcd1be-6445-5439-bdea-3608efecd8a2"
+            ],
+            "properties": {
+              "x": 225.19527005061718,
+              "name": "out",
+              "y": 340.0003239000491,
+              "label": "out",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "activityId": "start",
+          "activityVersionNumber": null,
+          "name": "NewContact",
+          "activityName": "NewContact",
+          "channelType": "telephony",
+          "activityType": "logic",
+          "event": "NewContact",
+          "flowType": {
+            "eventSourceId": "5eff0e2eb10162499bc9f932",
+            "eventSourceName": "WebexContactCenter",
+            "eventSpecificationId": "5f2d02144332507e39cc8a7f",
+            "eventSpecificationName": "ContactStartWorkflow",
+            "eventClassificationId": "5f10475cf021306e89e1692c",
+            "eventClassificationName": "VoiceInteractions"
+          }
+        }
+      },
+      "ed8dc42d-0e8e-5d03-a989-19a1309fcfa0": {
+        "id": "c6cbb975-ddd7-5db6-bf85-bbe67a7db546",
+        "type": "enum-gateway",
+        "widgetType": "activity",
+        "label": "CheckEmailApproval",
+        "point": {
+          "x": 340,
+          "y": 250
+        },
+        "ports": [
+          {
+            "portId": "1b90eb7f-7ff3-5ee4-ae9c-897a52670016",
+            "isSourcePort": true,
+            "linkId": "23fcd1be-6445-5439-bdea-3608efecd8a2",
+            "type": "arrow",
+            "links": [
+              "23fcd1be-6445-5439-bdea-3608efecd8a2"
+            ],
+            "properties": {
+              "x": 330.80456133140524,
+              "name": "in",
+              "y": 265.99990524576947,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "73fb27a3-323a-573d-9f41-fdb5c8ebdaa5",
+            "isSourcePort": false,
+            "linkId": "f039d0d2-29eb-5057-9c34-6bf23d880a2e",
+            "type": "arrow",
+            "links": [
+              "f039d0d2-29eb-5057-9c34-6bf23d880a2e"
+            ],
+            "properties": {
+              "x": 505.1950879963333,
+              "name": "true",
+              "y": 347.95328899021547,
+              "label": "true",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "47d1f6e0-b0e7-5bc2-98db-abe1c122bdc2",
+            "isSourcePort": false,
+            "linkId": "caa8a482-5f0b-55d5-9ec9-4dbaa02a0b42",
+            "type": "arrow",
+            "links": [
+              "caa8a482-5f0b-55d5-9ec9-4dbaa02a0b42"
+            ],
+            "properties": {
+              "x": 505.1950879963333,
+              "name": "false",
+              "y": 381.8594708855253,
+              "label": "false",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "12839fcd-86a9-517c-ac81-30a00edf9d82",
+            "isSourcePort": false,
+            "linkId": "abc3d118-81d8-500e-a499-725c0bbc9a0f",
+            "type": "arrow",
+            "links": [
+              "abc3d118-81d8-500e-a499-725c0bbc9a0f"
+            ],
+            "properties": {
+              "x": 505.1950879963333,
+              "name": "error",
+              "y": 439.76572641820394,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "activityId": "condition-activity",
+          "expression": "{{fixture_enabled == true and requested_reference == trusted_reference and trusted_reference == 'DEMO-1024' and email_approved == true and email_status == 'not_requested' and email_recipient != null and (email_recipient | length) > 3 and (email_recipient | split('@') | length) == 2}}",
+          "activityVersionNumber": null,
+          "name": "CheckEmailApproval",
+          "activityName": "condition-activity",
+          "flowDecryptAccess": true,
+          "activityType": "logic"
+        }
+      },
+      "61fc309a-fc04-5140-876d-d51d36f561fe": {
+        "id": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+        "type": "enum-gateway",
+        "widgetType": "activity",
+        "label": "CheckSMSApproval",
+        "point": {
+          "x": 340,
+          "y": 670
+        },
+        "ports": [
+          {
+            "portId": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+            "isSourcePort": true,
+            "linkId": "83bc28d0-5a89-5972-a558-2aa1e364e20c",
+            "type": "arrow",
+            "links": [
+              "83bc28d0-5a89-5972-a558-2aa1e364e20c",
+              "04f9097c-c9c7-56b6-b048-c92373b8d398",
+              "682f0672-121b-547f-982e-8ad01079306f",
+              "4279d8d3-f95e-5d70-87f1-cd41eed63996",
+              "4e8c9106-a257-5426-bb8f-68d69104262b",
+              "f9964eb0-1288-5900-adaf-24e526c49b6b",
+              "caa8a482-5f0b-55d5-9ec9-4dbaa02a0b42",
+              "abc3d118-81d8-500e-a499-725c0bbc9a0f",
+              "ada80b6e-3683-543b-880f-f988e7a04f38"
+            ],
+            "properties": {
+              "x": 330.8045312000313,
+              "name": "in",
+              "y": 686.0000847772837,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "d12f7d25-eba7-5052-ab4a-ede12d86d925",
+            "isSourcePort": false,
+            "linkId": "ea4bbcb9-398e-5d05-b6bc-dbd21ee3116b",
+            "type": "arrow",
+            "links": [
+              "ea4bbcb9-398e-5d05-b6bc-dbd21ee3116b"
+            ],
+            "properties": {
+              "x": 505.1950578649594,
+              "name": "true",
+              "y": 767.953244452328,
+              "label": "true",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "152f5777-737a-5d22-8b1c-04e5f8ec5eff",
+            "isSourcePort": false,
+            "linkId": "6068bea0-34e0-52fa-93df-1dbaa88b61ba",
+            "type": "arrow",
+            "links": [
+              "6068bea0-34e0-52fa-93df-1dbaa88b61ba"
+            ],
+            "properties": {
+              "x": 505.1950578649594,
+              "name": "false",
+              "y": 801.8594263476379,
+              "label": "false",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "1bce40e7-c8b3-5647-b099-da4feba9d0b0",
+            "isSourcePort": false,
+            "linkId": "da7adb65-def3-5b71-b6e4-941537b48dc2",
+            "type": "arrow",
+            "links": [
+              "da7adb65-def3-5b71-b6e4-941537b48dc2"
+            ],
+            "properties": {
+              "x": 505.1950578649594,
+              "name": "error",
+              "y": 859.7656818803165,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "activityId": "condition-activity",
+          "expression": "{{fixture_enabled == true and requested_reference == trusted_reference and trusted_reference == 'DEMO-1024' and sms_approved == true and sms_status == 'not_requested' and sms_destination != null and (sms_destination | length) >= 11 and (sms_destination | length) <= 16}}",
+          "activityVersionNumber": null,
+          "name": "CheckSMSApproval",
+          "activityName": "condition-activity",
+          "flowDecryptAccess": true,
+          "activityType": "logic"
+        }
+      },
+      "b63a2828-630b-57bb-813d-e901690a4d87": {
+        "id": "9bec320c-70d5-53e9-9cff-0e7ddde47812",
+        "type": "action",
+        "widgetType": "activity",
+        "label": "SendConfirmationEmail",
+        "point": {
+          "x": 865,
+          "y": 250
+        },
+        "ports": [
+          {
+            "portId": "9c375580-7a15-5567-9e00-526a78e8a766",
+            "isSourcePort": true,
+            "linkId": "8d26b8b0-874f-5f72-95cf-e58a091b140d",
+            "type": "arrow",
+            "links": [
+              "8d26b8b0-874f-5f72-95cf-e58a091b140d"
+            ],
+            "properties": {
+              "x": 855.804663011716,
+              "name": "in",
+              "y": 264.0000858338235,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "1d19dafd-73c0-53be-b839-b4b289d8ecc2",
+            "isSourcePort": false,
+            "linkId": "b34cabb3-e701-5e24-bf51-280bbabea46f",
+            "type": "arrow",
+            "links": [
+              "b34cabb3-e701-5e24-bf51-280bbabea46f"
+            ],
+            "properties": {
+              "x": 1030.195189676644,
+              "name": "default",
+              "y": 264.0000858338235,
+              "label": "default",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "c0432461-cb1a-5030-88f8-385b098d38b4",
+            "isSourcePort": false,
+            "linkId": "de02a0d9-59c2-5673-ad44-834bf8ec48db",
+            "type": "arrow",
+            "links": [
+              "de02a0d9-59c2-5673-ad44-834bf8ec48db"
+            ],
+            "properties": {
+              "x": 1030.195189676644,
+              "name": "error",
+              "y": 405.8595445228941,
+              "label": "error",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "29c5663d-4452-5617-9de3-0f147f395e73",
+            "isSourcePort": false,
+            "linkId": "8e41bc85-33b3-55c4-a2c8-cfc7876eb85e",
+            "type": "arrow",
+            "links": [
+              "8e41bc85-33b3-55c4-a2c8-cfc7876eb85e"
+            ],
+            "properties": {
+              "x": 1030.195189676644,
+              "name": "timeout",
+              "y": 371.95313855818245,
+              "label": "timeout",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "waitFor:name": "Submitted to gateway",
+          "attachments": [],
+          "subject": "Test confirmation {{trusted_reference}}",
+          "description": "Submit a synthetic confirmation to a controlled inbox.",
+          "entryPointId:name": "",
+          "activityId": "6a6c36345870450e03dc6dc0",
+          "toRecipients": "{{email_recipient}}",
+          "senderName": "Example Service",
+          "entryPointType": "static",
+          "entryPointId_name": "",
+          "entryPointId": "",
+          "fallbackText": "Test confirmation {{trusted_reference}}.",
+          "waitFor": "submitted",
+          "activityName": "SendEmail",
+          "appendToTranscript": false,
+          "waitForTimeoutSeconds": 15,
+          "waitFor_name": "Submitted to gateway",
+          "outputVariableArray": null,
+          "activityVersionNumber": 6,
+          "bccRecipients": null,
+          "name": "SendConfirmationEmail",
+          "ccRecipients": null,
+          "entryPointVariable": null,
+          "flowDecryptAccess": true,
+          "activityType": "core",
+          "messageContent": "<p>Test confirmation {{trusted_reference}}.</p>"
+        }
+      },
+      "594a5d63-0ace-583c-8c67-3c92b4f7f947": {
+        "id": "e6b33a1d-fd00-5d87-86c7-2fae7f5a04d3",
+        "type": "action",
+        "widgetType": "activity",
+        "label": "SendConfirmationSMS",
+        "point": {
+          "x": 865,
+          "y": 670
+        },
+        "ports": [
+          {
+            "portId": "629eb264-b6ce-536d-95ff-56c378accace",
+            "isSourcePort": true,
+            "linkId": "4aaa533a-f401-5569-94a6-57b5c1b2f668",
+            "type": "arrow",
+            "links": [
+              "4aaa533a-f401-5569-94a6-57b5c1b2f668"
+            ],
+            "properties": {
+              "x": 855.8046328803416,
+              "name": "in",
+              "y": 684.0000412959362,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "c0e69c33-232f-5c86-9790-5d16efe71250",
+            "isSourcePort": false,
+            "linkId": "18075e7c-d0fc-56c2-ace0-3b9aca9f7330",
+            "type": "arrow",
+            "links": [
+              "18075e7c-d0fc-56c2-ace0-3b9aca9f7330"
+            ],
+            "properties": {
+              "x": 1030.1951595452697,
+              "name": "default",
+              "y": 684.0000412959362,
+              "label": "default",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "b730604c-1425-5c8e-8d55-ff9e57eae31e",
+            "isSourcePort": false,
+            "linkId": "1feb5dbd-a759-5489-980e-90e0b3339925",
+            "type": "arrow",
+            "links": [
+              "1feb5dbd-a759-5489-980e-90e0b3339925"
+            ],
+            "properties": {
+              "x": 1030.1951595452697,
+              "name": "error",
+              "y": 825.8594999850067,
+              "label": "error",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "8f3f2815-32b2-5ded-9422-fd97c3d4b02c",
+            "isSourcePort": false,
+            "linkId": "3f62025e-0a56-5e77-aa34-c97343b016b3",
+            "type": "arrow",
+            "links": [
+              "3f62025e-0a56-5e77-aa34-c97343b016b3"
+            ],
+            "properties": {
+              "x": 1030.1951595452697,
+              "name": "timeout",
+              "y": 791.9533180896967,
+              "label": "timeout",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "waitFor:name": "Submitted to gateway",
+          "description": "Submit a synthetic confirmation to a controlled handset.",
+          "entryPointId:name": "",
+          "activityId": "6a6c36345870450e03dc6dc2",
+          "messageType": "text",
+          "messageType:name": "Text",
+          "entryPointType": "static",
+          "entryPointId_name": "",
+          "entryPointId": "",
+          "waitFor": "submitted",
+          "activityName": "SendSMS",
+          "appendToTranscript": false,
+          "waitForTimeoutSeconds": 15,
+          "destinationNumber": "{{sms_destination}}",
+          "waitFor_name": "Submitted to gateway",
+          "outputVariableArray": null,
+          "messageType_name": "Text",
+          "activityVersionNumber": 6,
+          "name": "SendConfirmationSMS",
+          "entryPointVariable": null,
+          "flowDecryptAccess": true,
+          "activityType": "core",
+          "messageContent": "Example Service test confirmation {{trusted_reference}}."
+        }
+      },
+      "1dd7a56a-6e7a-57d9-9c4c-27737be1538f": {
+        "id": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+        "type": "terminating-action",
+        "widgetType": "activity",
+        "label": "Disconnect",
+        "point": {
+          "x": 1510,
+          "y": 670
+        },
+        "ports": [
+          {
+            "portId": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+            "isSourcePort": true,
+            "linkId": "e70eac89-4b0f-5332-8295-a3499ccfa5c5",
+            "type": "arrow",
+            "links": [
+              "e70eac89-4b0f-5332-8295-a3499ccfa5c5",
+              "91b49073-a01c-5ad0-8e1f-f8acd1991d96",
+              "34bfc397-182c-5007-8318-13109c33b6b9",
+              "43ade6eb-48e1-513d-a832-eda8f96e1665",
+              "b6d47dee-2ef7-5f13-817b-458163d41982",
+              "1e33f25b-e30a-575c-b834-3c7781efef96",
+              "6068bea0-34e0-52fa-93df-1dbaa88b61ba",
+              "da7adb65-def3-5b71-b6e4-941537b48dc2",
+              "61228081-9f0c-5c1b-8a0f-bc90eede0836"
+            ],
+            "properties": {
+              "x": 1500.8044427957539,
+              "name": "in",
+              "y": 683.9999448367066,
+              "label": "in",
+              "alignment": "left"
+            }
+          }
+        ],
+        "properties": {
+          "activityId": "5faa898c8bf5b65b82f0706b",
+          "activityVersionNumber": 41,
+          "name": "Disconnect",
+          "activityName": "disconnect-contact",
+          "activityType": "core"
+        }
+      },
+      "f9fda09a-aef5-5d35-9cdf-c5c454ab7590": {
+        "id": "149ab2ea-336d-5da7-ac23-6ad771ca1733",
+        "type": "set-variable",
+        "widgetType": "activity",
+        "label": "EmailSubmitted",
+        "point": {
+          "x": 1160,
+          "y": 70
+        },
+        "ports": [
+          {
+            "portId": "796f6c33-3bf3-5d82-8967-b969d1ffec59",
+            "isSourcePort": true,
+            "linkId": "b34cabb3-e701-5e24-bf51-280bbabea46f",
+            "type": "arrow",
+            "links": [
+              "b34cabb3-e701-5e24-bf51-280bbabea46f"
+            ],
+            "properties": {
+              "x": 1150.804459651095,
+              "name": "in",
+              "y": 84.00004129593617,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "54c60ba5-9c4b-5356-ac96-2dfcf9192ad5",
+            "isSourcePort": false,
+            "linkId": "83bc28d0-5a89-5972-a558-2aa1e364e20c",
+            "type": "arrow",
+            "links": [
+              "83bc28d0-5a89-5972-a558-2aa1e364e20c"
+            ],
+            "properties": {
+              "x": 1325.194986316023,
+              "name": "out",
+              "y": 84.00004129593617,
+              "label": "out",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "096793d7-913e-5004-9df7-7cdd50caca6b",
+            "isSourcePort": false,
+            "linkId": "04f9097c-c9c7-56b6-b048-c92373b8d398",
+            "type": "arrow",
+            "links": [
+              "04f9097c-c9c7-56b6-b048-c92373b8d398"
+            ],
+            "properties": {
+              "x": 1325.194986316023,
+              "name": "error",
+              "y": 191.95331808969672,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "srcVariable": "email_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "submitted",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "EmailSubmitted",
+          "setTo": "set-to-literal",
+          "expr": "submitted",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "submitted",
+              "literal": "submitted",
+              "srcVariable": "email_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "d29e9cfd-de39-50ff-bf7c-6d082a9dc9c8": {
+        "id": "b34cabb3-e701-5e24-bf51-280bbabea46f",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "7ee19998-9829-5dbb-b73f-6106291fc500",
+              "type": "point",
+              "x": 1030.195189676644,
+              "y": 264.0000858338235
+            },
+            {
+              "id": "b449f46c-4fe8-5a69-8d7f-e255dad6dd2a",
+              "type": "point",
+              "x": 1090.4998246638695,
+              "y": 264.0000858338235
+            },
+            {
+              "id": "cf94459d-3dc1-5204-ab9a-cb488806b05a",
+              "type": "point",
+              "x": 1090.4998246638695,
+              "y": 84.00004129593617
+            },
+            {
+              "id": "cfe40446-7b43-5d1d-9e77-d45cbb529806",
+              "type": "point",
+              "x": 1150.804459651095,
+              "y": 84.00004129593617
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "1d19dafd-73c0-53be-b839-b4b289d8ecc2",
+          "activeWidgetId": "9bec320c-70d5-53e9-9cff-0e7ddde47812",
+          "point": {
+            "x": 1030.195189676644,
+            "y": 264.0000858338235
+          }
+        },
+        "targetPort": {
+          "id": "796f6c33-3bf3-5d82-8967-b969d1ffec59",
+          "activeWidgetId": "149ab2ea-336d-5da7-ac23-6ad771ca1733",
+          "point": {
+            "x": 1150.804459651095,
+            "y": 84.00004129593617
+          }
+        }
+      },
+      "53f3e60f-31d8-5798-af70-1efb796234a0": {
+        "id": "83bc28d0-5a89-5972-a558-2aa1e364e20c",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "c151f2f4-b350-5120-bc96-ccf0afe41907",
+              "type": "point",
+              "x": 1325.194986316023,
+              "y": 84.00004129593617
+            },
+            {
+              "id": "0816fe54-3b81-5535-95ad-147cfbab3a87",
+              "type": "point",
+              "x": 827.9997587580272,
+              "y": 84.00004129593617
+            },
+            {
+              "id": "8d985de1-5f8c-5adc-8a10-2b5a7c0018fe",
+              "type": "point",
+              "x": 827.9997587580272,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "f92f46c8-860f-590d-bb3d-c8ed2e204248",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "54c60ba5-9c4b-5356-ac96-2dfcf9192ad5",
+          "activeWidgetId": "149ab2ea-336d-5da7-ac23-6ad771ca1733",
+          "point": {
+            "x": 1325.194986316023,
+            "y": 84.00004129593617
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "f5f7640a-2fa8-5ed7-96cc-6d12bd7011db": {
+        "id": "04f9097c-c9c7-56b6-b048-c92373b8d398",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "3c88bf91-9091-5653-9e1a-8e709e3752e9",
+              "type": "point",
+              "x": 1325.194986316023,
+              "y": 191.95331808969672
+            },
+            {
+              "id": "09c2b878-74b5-562e-95ac-b210564cbced",
+              "type": "point",
+              "x": 827.9997587580272,
+              "y": 191.95331808969672
+            },
+            {
+              "id": "779dd0f4-bb0e-5e68-97fe-cb0d88ddf9a3",
+              "type": "point",
+              "x": 827.9997587580272,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "17dcc046-d798-566a-b735-68f323ae8408",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "096793d7-913e-5004-9df7-7cdd50caca6b",
+          "activeWidgetId": "149ab2ea-336d-5da7-ac23-6ad771ca1733",
+          "point": {
+            "x": 1325.194986316023,
+            "y": 191.95331808969672
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "1994430d-f713-5024-a1d9-70ccf4b1acc9": {
+        "id": "ff3cdfde-c9b9-5d01-bd09-0bd1ad6a33c7",
+        "type": "set-variable",
+        "widgetType": "activity",
+        "label": "SMSSubmitted",
+        "point": {
+          "x": 1160,
+          "y": 580
+        },
+        "ports": [
+          {
+            "portId": "d013c125-9856-576d-9d74-becf4e0dd1fe",
+            "isSourcePort": true,
+            "linkId": "18075e7c-d0fc-56c2-ace0-3b9aca9f7330",
+            "type": "arrow",
+            "links": [
+              "18075e7c-d0fc-56c2-ace0-3b9aca9f7330"
+            ],
+            "properties": {
+              "x": 1150.8043881021586,
+              "name": "in",
+              "y": 594.0000412959362,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "429d11f5-deec-55d9-ab8a-d0420e7ed7e9",
+            "isSourcePort": false,
+            "linkId": "e70eac89-4b0f-5332-8295-a3499ccfa5c5",
+            "type": "arrow",
+            "links": [
+              "e70eac89-4b0f-5332-8295-a3499ccfa5c5"
+            ],
+            "properties": {
+              "x": 1325.194914767087,
+              "name": "out",
+              "y": 594.0000412959362,
+              "label": "out",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "56b8ec27-68c6-5b5b-9596-01a97edda35d",
+            "isSourcePort": false,
+            "linkId": "91b49073-a01c-5ad0-8e1f-f8acd1991d96",
+            "type": "arrow",
+            "links": [
+              "91b49073-a01c-5ad0-8e1f-f8acd1991d96"
+            ],
+            "properties": {
+              "x": 1325.194914767087,
+              "name": "error",
+              "y": 701.9533180896967,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "srcVariable": "sms_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "submitted",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "SMSSubmitted",
+          "setTo": "set-to-literal",
+          "expr": "submitted",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "submitted",
+              "literal": "submitted",
+              "srcVariable": "sms_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "81dbb46d-25fa-53eb-9c3e-75d931e42c4e": {
+        "id": "18075e7c-d0fc-56c2-ace0-3b9aca9f7330",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "731b03a4-fb7f-527b-99ad-edcdaeb8cfa4",
+              "type": "point",
+              "x": 1030.1951595452697,
+              "y": 684.0000412959362
+            },
+            {
+              "id": "a62db67b-2b01-5dd7-9165-19d042524a5d",
+              "type": "point",
+              "x": 1090.4997738237141,
+              "y": 684.0000412959362
+            },
+            {
+              "id": "d222d294-a228-5549-80ec-291cc11210bc",
+              "type": "point",
+              "x": 1090.4997738237141,
+              "y": 594.0000412959362
+            },
+            {
+              "id": "e2293206-7308-5961-baac-986ead8bb13d",
+              "type": "point",
+              "x": 1150.8043881021586,
+              "y": 594.0000412959362
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "c0e69c33-232f-5c86-9790-5d16efe71250",
+          "activeWidgetId": "e6b33a1d-fd00-5d87-86c7-2fae7f5a04d3",
+          "point": {
+            "x": 1030.1951595452697,
+            "y": 684.0000412959362
+          }
+        },
+        "targetPort": {
+          "id": "d013c125-9856-576d-9d74-becf4e0dd1fe",
+          "activeWidgetId": "ff3cdfde-c9b9-5d01-bd09-0bd1ad6a33c7",
+          "point": {
+            "x": 1150.8043881021586,
+            "y": 594.0000412959362
+          }
+        }
+      },
+      "000a20b0-b7e7-5435-8eb8-2f56eb083336": {
+        "id": "e70eac89-4b0f-5332-8295-a3499ccfa5c5",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "ab70db25-e477-50cd-979e-ac4f0a064fe8",
+              "type": "point",
+              "x": 1325.194914767087,
+              "y": 594.0000412959362
+            },
+            {
+              "id": "f6de3f93-ecc0-5981-b65f-e9b0819191de",
+              "type": "point",
+              "x": 1412.9996787814205,
+              "y": 594.0000412959362
+            },
+            {
+              "id": "cef96fe9-b54b-553b-aa51-f6fcf34f9683",
+              "type": "point",
+              "x": 1412.9996787814205,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "35f9e504-f75c-5b61-b5b5-8961912baee7",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "429d11f5-deec-55d9-ab8a-d0420e7ed7e9",
+          "activeWidgetId": "ff3cdfde-c9b9-5d01-bd09-0bd1ad6a33c7",
+          "point": {
+            "x": 1325.194914767087,
+            "y": 594.0000412959362
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "bedafc7d-a398-5f5c-ac1d-acffa66c7445": {
+        "id": "91b49073-a01c-5ad0-8e1f-f8acd1991d96",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "8cbb5d6d-ef1c-5892-a62d-466bf2e05cc0",
+              "type": "point",
+              "x": 1325.194914767087,
+              "y": 701.9533180896967
+            },
+            {
+              "id": "bbd5449e-44f0-5ed0-912d-25097bc9e5be",
+              "type": "point",
+              "x": 1412.9996787814205,
+              "y": 701.9533180896967
+            },
+            {
+              "id": "d5d9add2-bc3b-5719-943a-65fc661dfbf7",
+              "type": "point",
+              "x": 1412.9996787814205,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "4e490dde-b4df-527f-a3a0-5b86b1d8469a",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "56b8ec27-68c6-5b5b-9596-01a97edda35d",
+          "activeWidgetId": "ff3cdfde-c9b9-5d01-bd09-0bd1ad6a33c7",
+          "point": {
+            "x": 1325.194914767087,
+            "y": 701.9533180896967
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "e476049f-ff58-5f05-9756-50b0a24f3011": {
+        "id": "73428f92-82aa-53c6-ae3d-d43abb1de6b9",
+        "type": "set-variable",
+        "widgetType": "activity",
+        "label": "EmailFailed",
+        "point": {
+          "x": 1160,
+          "y": 225
+        },
+        "ports": [
+          {
+            "portId": "27324dea-8584-5869-acf0-0b91565a9a8a",
+            "isSourcePort": true,
+            "linkId": "de02a0d9-59c2-5673-ad44-834bf8ec48db",
+            "type": "arrow",
+            "links": [
+              "de02a0d9-59c2-5673-ad44-834bf8ec48db"
+            ],
+            "properties": {
+              "x": 1150.804734560652,
+              "name": "in",
+              "y": 239.00004129593617,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "6c6f5b5e-2460-5da5-bfe5-329aa5b67e29",
+            "isSourcePort": false,
+            "linkId": "682f0672-121b-547f-982e-8ad01079306f",
+            "type": "arrow",
+            "links": [
+              "682f0672-121b-547f-982e-8ad01079306f"
+            ],
+            "properties": {
+              "x": 1325.19526122558,
+              "name": "out",
+              "y": 239.00004129593617,
+              "label": "out",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "0b1f069b-2333-59ce-8b97-06b609e73a09",
+            "isSourcePort": false,
+            "linkId": "4279d8d3-f95e-5d70-87f1-cd41eed63996",
+            "type": "arrow",
+            "links": [
+              "4279d8d3-f95e-5d70-87f1-cd41eed63996"
+            ],
+            "properties": {
+              "x": 1325.19526122558,
+              "name": "error",
+              "y": 346.9533180896967,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "srcVariable": "email_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "failed",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "EmailFailed",
+          "setTo": "set-to-literal",
+          "expr": "failed",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "failed",
+              "literal": "failed",
+              "srcVariable": "email_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "5b1cff6d-aa5b-58f5-beca-4a6493eb0eef": {
+        "id": "de02a0d9-59c2-5673-ad44-834bf8ec48db",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "dd1f76f9-4463-59ea-a2c3-6d82cf158a0e",
+              "type": "point",
+              "x": 1030.195189676644,
+              "y": 405.8595445228941
+            },
+            {
+              "id": "44c0da1e-ddd4-59ee-ae2c-ccf32ff83e5e",
+              "type": "point",
+              "x": 1090.499962118648,
+              "y": 405.8595445228941
+            },
+            {
+              "id": "3e2b0f43-ff76-594b-be33-b24ecd44fcf2",
+              "type": "point",
+              "x": 1090.499962118648,
+              "y": 239.00004129593617
+            },
+            {
+              "id": "33fa4eac-df39-5009-b955-15551d7b2421",
+              "type": "point",
+              "x": 1150.804734560652,
+              "y": 239.00004129593617
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "c0432461-cb1a-5030-88f8-385b098d38b4",
+          "activeWidgetId": "9bec320c-70d5-53e9-9cff-0e7ddde47812",
+          "point": {
+            "x": 1030.195189676644,
+            "y": 405.8595445228941
+          }
+        },
+        "targetPort": {
+          "id": "27324dea-8584-5869-acf0-0b91565a9a8a",
+          "activeWidgetId": "73428f92-82aa-53c6-ae3d-d43abb1de6b9",
+          "point": {
+            "x": 1150.804734560652,
+            "y": 239.00004129593617
+          }
+        }
+      },
+      "0ddf4f70-d028-58e6-89e0-c2b62afa4a06": {
+        "id": "682f0672-121b-547f-982e-8ad01079306f",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "ee84e4cf-c18e-5c6c-911a-4792b0f20858",
+              "type": "point",
+              "x": 1325.19526122558,
+              "y": 239.00004129593617
+            },
+            {
+              "id": "651daac4-73c8-5a96-9dfc-68d241153b81",
+              "type": "point",
+              "x": 827.9998962128057,
+              "y": 239.00004129593617
+            },
+            {
+              "id": "425ed332-2e79-5c13-bd6a-5e673e7424e2",
+              "type": "point",
+              "x": 827.9998962128057,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "6d3fc1de-76f2-5413-8369-9ada7685df7c",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "6c6f5b5e-2460-5da5-bfe5-329aa5b67e29",
+          "activeWidgetId": "73428f92-82aa-53c6-ae3d-d43abb1de6b9",
+          "point": {
+            "x": 1325.19526122558,
+            "y": 239.00004129593617
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "ca9c02a2-31d1-522c-8d5e-f58d369bb9f6": {
+        "id": "4279d8d3-f95e-5d70-87f1-cd41eed63996",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "e79cc6bd-0a84-5113-a57e-1bec2f93dad1",
+              "type": "point",
+              "x": 1325.19526122558,
+              "y": 346.9533180896967
+            },
+            {
+              "id": "0d858ce5-1693-5e39-abab-3c82d785d460",
+              "type": "point",
+              "x": 827.9998962128057,
+              "y": 346.9533180896967
+            },
+            {
+              "id": "f6902c46-db08-5a75-ac6a-ec888a4e9b79",
+              "type": "point",
+              "x": 827.9998962128057,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "edc0a5c2-fcdb-50fb-8c3c-62fd6741706c",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "0b1f069b-2333-59ce-8b97-06b609e73a09",
+          "activeWidgetId": "73428f92-82aa-53c6-ae3d-d43abb1de6b9",
+          "point": {
+            "x": 1325.19526122558,
+            "y": 346.9533180896967
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "7db7c95b-fe11-5bec-bd54-5d11e43d1e74": {
+        "id": "5c335613-d3d0-56d8-9bb3-d63b24a3b659",
+        "type": "set-variable",
+        "widgetType": "activity",
+        "label": "SMSFailed",
+        "point": {
+          "x": 1160,
+          "y": 735
+        },
+        "ports": [
+          {
+            "portId": "6e151a1b-f11a-5793-886e-0f948e44af0b",
+            "isSourcePort": true,
+            "linkId": "1feb5dbd-a759-5489-980e-90e0b3339925",
+            "type": "arrow",
+            "links": [
+              "1feb5dbd-a759-5489-980e-90e0b3339925"
+            ],
+            "properties": {
+              "x": 1150.804663011716,
+              "name": "in",
+              "y": 749.0000412959362,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "b8448773-1058-5a1c-902d-b35e71e0f698",
+            "isSourcePort": false,
+            "linkId": "34bfc397-182c-5007-8318-13109c33b6b9",
+            "type": "arrow",
+            "links": [
+              "34bfc397-182c-5007-8318-13109c33b6b9"
+            ],
+            "properties": {
+              "x": 1325.195189676644,
+              "name": "out",
+              "y": 749.0000412959362,
+              "label": "out",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "713f7dd7-7384-508a-be28-ffc90d6e0d2c",
+            "isSourcePort": false,
+            "linkId": "43ade6eb-48e1-513d-a832-eda8f96e1665",
+            "type": "arrow",
+            "links": [
+              "43ade6eb-48e1-513d-a832-eda8f96e1665"
+            ],
+            "properties": {
+              "x": 1325.195189676644,
+              "name": "error",
+              "y": 856.9533180896967,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "srcVariable": "sms_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "failed",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "SMSFailed",
+          "setTo": "set-to-literal",
+          "expr": "failed",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "failed",
+              "literal": "failed",
+              "srcVariable": "sms_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "2cf14e71-0824-5600-96af-209a1428cd13": {
+        "id": "1feb5dbd-a759-5489-980e-90e0b3339925",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "1f03ee38-313a-5199-b56c-14b43290906a",
+              "type": "point",
+              "x": 1030.1951595452697,
+              "y": 825.8594999850067
+            },
+            {
+              "id": "4d919b63-9fc8-5fc3-b8f3-fbd07cd675d5",
+              "type": "point",
+              "x": 1090.4999112784928,
+              "y": 825.8594999850067
+            },
+            {
+              "id": "8e2c36a0-47f1-575d-882f-5a203f65e7db",
+              "type": "point",
+              "x": 1090.4999112784928,
+              "y": 749.0000412959362
+            },
+            {
+              "id": "e0a7c86e-d690-572f-9bf1-4e5035998b7f",
+              "type": "point",
+              "x": 1150.804663011716,
+              "y": 749.0000412959362
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "b730604c-1425-5c8e-8d55-ff9e57eae31e",
+          "activeWidgetId": "e6b33a1d-fd00-5d87-86c7-2fae7f5a04d3",
+          "point": {
+            "x": 1030.1951595452697,
+            "y": 825.8594999850067
+          }
+        },
+        "targetPort": {
+          "id": "6e151a1b-f11a-5793-886e-0f948e44af0b",
+          "activeWidgetId": "5c335613-d3d0-56d8-9bb3-d63b24a3b659",
+          "point": {
+            "x": 1150.804663011716,
+            "y": 749.0000412959362
+          }
+        }
+      },
+      "26b294e2-1c7b-50df-a31d-746c85c2e706": {
+        "id": "34bfc397-182c-5007-8318-13109c33b6b9",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "fbfbe9e3-77fd-5f9c-a35a-b30dcd37bf2a",
+              "type": "point",
+              "x": 1325.195189676644,
+              "y": 749.0000412959362
+            },
+            {
+              "id": "66d00e35-212a-5d6e-a29c-92e2f51cd517",
+              "type": "point",
+              "x": 1412.999816236199,
+              "y": 749.0000412959362
+            },
+            {
+              "id": "ca0b5c41-c216-5834-b299-df3ddd021b9e",
+              "type": "point",
+              "x": 1412.999816236199,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "e56fdf27-7035-517f-b2b9-97a7e9baf7e8",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "b8448773-1058-5a1c-902d-b35e71e0f698",
+          "activeWidgetId": "5c335613-d3d0-56d8-9bb3-d63b24a3b659",
+          "point": {
+            "x": 1325.195189676644,
+            "y": 749.0000412959362
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "3394fc4c-195e-5425-9a88-80ac17891209": {
+        "id": "43ade6eb-48e1-513d-a832-eda8f96e1665",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "fa2471f7-edb6-5701-9594-10ca519dd3b3",
+              "type": "point",
+              "x": 1325.195189676644,
+              "y": 856.9533180896967
+            },
+            {
+              "id": "fbede8ba-11a4-53c2-bc22-b464ee5794c5",
+              "type": "point",
+              "x": 1412.999816236199,
+              "y": 856.9533180896967
+            },
+            {
+              "id": "e36815d8-01cc-52e6-8883-c6f2ba57cd14",
+              "type": "point",
+              "x": 1412.999816236199,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "01f74b0d-acf1-5490-8cb5-fbc6a92e091e",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "713f7dd7-7384-508a-be28-ffc90d6e0d2c",
+          "activeWidgetId": "5c335613-d3d0-56d8-9bb3-d63b24a3b659",
+          "point": {
+            "x": 1325.195189676644,
+            "y": 856.9533180896967
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "7ee0ceca-6733-5ab8-beb0-e90b3cea3f29": {
+        "id": "9fd7420d-dc6e-57a9-8abf-9fc1d881d8d3",
+        "type": "set-variable",
+        "widgetType": "activity",
+        "label": "EmailUnknown",
+        "point": {
+          "x": 1160,
+          "y": 380
+        },
+        "ports": [
+          {
+            "portId": "b32b7fb8-57b2-5dde-ae89-2a243c7085f7",
+            "isSourcePort": true,
+            "linkId": "8e41bc85-33b3-55c4-a2c8-cfc7876eb85e",
+            "type": "arrow",
+            "links": [
+              "8e41bc85-33b3-55c4-a2c8-cfc7876eb85e"
+            ],
+            "properties": {
+              "x": 1150.8045613314052,
+              "name": "in",
+              "y": 394.00004129593617,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "eead64ac-60ab-5d62-8521-d4b0d80762ce",
+            "isSourcePort": false,
+            "linkId": "4e8c9106-a257-5426-bb8f-68d69104262b",
+            "type": "arrow",
+            "links": [
+              "4e8c9106-a257-5426-bb8f-68d69104262b"
+            ],
+            "properties": {
+              "x": 1325.1950879963333,
+              "name": "out",
+              "y": 394.00004129593617,
+              "label": "out",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "a59bff71-2da6-540b-91af-b9045782dfc4",
+            "isSourcePort": false,
+            "linkId": "f9964eb0-1288-5900-adaf-24e526c49b6b",
+            "type": "arrow",
+            "links": [
+              "f9964eb0-1288-5900-adaf-24e526c49b6b"
+            ],
+            "properties": {
+              "x": 1325.1950879963333,
+              "name": "error",
+              "y": 501.9533180896967,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "srcVariable": "email_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "unknown",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "EmailUnknown",
+          "setTo": "set-to-literal",
+          "expr": "unknown",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "unknown",
+              "literal": "unknown",
+              "srcVariable": "email_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "29ef2255-edcc-581b-b79d-635a6e448197": {
+        "id": "8e41bc85-33b3-55c4-a2c8-cfc7876eb85e",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "9056007a-3109-567e-bc47-f8f185fc1171",
+              "type": "point",
+              "x": 1030.195189676644,
+              "y": 371.95313855818245
+            },
+            {
+              "id": "93b7c41f-22ba-5556-a041-e3fbe03f2e1f",
+              "type": "point",
+              "x": 1090.4998755040247,
+              "y": 371.95313855818245
+            },
+            {
+              "id": "48917dbb-03ee-5a9b-9a00-8608f9969d4a",
+              "type": "point",
+              "x": 1090.4998755040247,
+              "y": 394.00004129593617
+            },
+            {
+              "id": "d5905807-74a7-59a7-a948-6c475aa1372b",
+              "type": "point",
+              "x": 1150.8045613314052,
+              "y": 394.00004129593617
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "29c5663d-4452-5617-9de3-0f147f395e73",
+          "activeWidgetId": "9bec320c-70d5-53e9-9cff-0e7ddde47812",
+          "point": {
+            "x": 1030.195189676644,
+            "y": 371.95313855818245
+          }
+        },
+        "targetPort": {
+          "id": "b32b7fb8-57b2-5dde-ae89-2a243c7085f7",
+          "activeWidgetId": "9fd7420d-dc6e-57a9-8abf-9fc1d881d8d3",
+          "point": {
+            "x": 1150.8045613314052,
+            "y": 394.00004129593617
+          }
+        }
+      },
+      "96bfdc63-cc12-5210-b737-ceac082b42fc": {
+        "id": "4e8c9106-a257-5426-bb8f-68d69104262b",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "e6116ca7-18c8-5f63-a220-2bd5c0372f48",
+              "type": "point",
+              "x": 1325.1950879963333,
+              "y": 394.00004129593617
+            },
+            {
+              "id": "22776e3e-9c90-5e52-870a-a9a77124046e",
+              "type": "point",
+              "x": 827.9998095981823,
+              "y": 394.00004129593617
+            },
+            {
+              "id": "5f4d1005-ea62-50c4-90e3-585d97483c1c",
+              "type": "point",
+              "x": 827.9998095981823,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "0e32aacf-5f16-5281-b0c1-6bd032097721",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "eead64ac-60ab-5d62-8521-d4b0d80762ce",
+          "activeWidgetId": "9fd7420d-dc6e-57a9-8abf-9fc1d881d8d3",
+          "point": {
+            "x": 1325.1950879963333,
+            "y": 394.00004129593617
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "eea49536-6829-513a-bd5c-937198ba6336": {
+        "id": "f9964eb0-1288-5900-adaf-24e526c49b6b",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "a05924fa-5227-5365-a0ad-4db1465d3fc3",
+              "type": "point",
+              "x": 1325.1950879963333,
+              "y": 501.9533180896967
+            },
+            {
+              "id": "a1064dcf-9816-583e-ae8a-1df3459315e2",
+              "type": "point",
+              "x": 827.9998095981823,
+              "y": 501.9533180896967
+            },
+            {
+              "id": "2a1beee6-f5e6-554e-9154-043525fc1ea6",
+              "type": "point",
+              "x": 827.9998095981823,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "605a4ed1-ab86-589d-b09b-00e28d71e3c8",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "a59bff71-2da6-540b-91af-b9045782dfc4",
+          "activeWidgetId": "9fd7420d-dc6e-57a9-8abf-9fc1d881d8d3",
+          "point": {
+            "x": 1325.1950879963333,
+            "y": 501.9533180896967
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "4594e5c2-d584-5f56-8267-8af9b119cd06": {
+        "id": "d029cc50-6283-514b-a380-ed0a88a54fad",
+        "type": "set-variable",
+        "widgetType": "activity",
+        "label": "SMSUnknown",
+        "point": {
+          "x": 1160,
+          "y": 890
+        },
+        "ports": [
+          {
+            "portId": "0dc1b4ee-8a59-51b5-be69-ec9d5f767538",
+            "isSourcePort": true,
+            "linkId": "3f62025e-0a56-5e77-aa34-c97343b016b3",
+            "type": "arrow",
+            "links": [
+              "3f62025e-0a56-5e77-aa34-c97343b016b3"
+            ],
+            "properties": {
+              "x": 1150.8045312000313,
+              "name": "in",
+              "y": 903.9999967580486,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "99e89a6c-1c1d-5759-830e-452aaa8299de",
+            "isSourcePort": false,
+            "linkId": "b6d47dee-2ef7-5f13-817b-458163d41982",
+            "type": "arrow",
+            "links": [
+              "b6d47dee-2ef7-5f13-817b-458163d41982"
+            ],
+            "properties": {
+              "x": 1325.1950578649594,
+              "name": "out",
+              "y": 903.9999967580486,
+              "label": "out",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "f7d02902-d22f-5b3d-bf08-cc47498a3700",
+            "isSourcePort": false,
+            "linkId": "1e33f25b-e30a-575c-b834-3c7781efef96",
+            "type": "arrow",
+            "links": [
+              "1e33f25b-e30a-575c-b834-3c7781efef96"
+            ],
+            "properties": {
+              "x": 1325.1950578649594,
+              "name": "error",
+              "y": 1011.9532735518093,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "srcVariable": "sms_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "unknown",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "SMSUnknown",
+          "setTo": "set-to-literal",
+          "expr": "unknown",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "unknown",
+              "literal": "unknown",
+              "srcVariable": "sms_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "53f2adc0-9e74-5f96-88f5-5970fab2bbe6": {
+        "id": "3f62025e-0a56-5e77-aa34-c97343b016b3",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "d690d0ab-a032-5607-8b80-8c6df2926b24",
+              "type": "point",
+              "x": 1030.1951595452697,
+              "y": 791.9533180896967
+            },
+            {
+              "id": "3b83cf85-82ca-516a-8013-84a21ecc5b6d",
+              "type": "point",
+              "x": 1090.4998453726505,
+              "y": 791.9533180896967
+            },
+            {
+              "id": "820d5309-af75-50f9-b6df-635e4c97cea1",
+              "type": "point",
+              "x": 1090.4998453726505,
+              "y": 903.9999967580486
+            },
+            {
+              "id": "0479f57b-33f8-54f2-a83c-c2c552e14067",
+              "type": "point",
+              "x": 1150.8045312000313,
+              "y": 903.9999967580486
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "8f3f2815-32b2-5ded-9422-fd97c3d4b02c",
+          "activeWidgetId": "e6b33a1d-fd00-5d87-86c7-2fae7f5a04d3",
+          "point": {
+            "x": 1030.1951595452697,
+            "y": 791.9533180896967
+          }
+        },
+        "targetPort": {
+          "id": "0dc1b4ee-8a59-51b5-be69-ec9d5f767538",
+          "activeWidgetId": "d029cc50-6283-514b-a380-ed0a88a54fad",
+          "point": {
+            "x": 1150.8045312000313,
+            "y": 903.9999967580486
+          }
+        }
+      },
+      "06e11dd9-154a-59cd-8564-54341453bf85": {
+        "id": "b6d47dee-2ef7-5f13-817b-458163d41982",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "9632180a-f2b9-5fab-af40-4bf57ad92d72",
+              "type": "point",
+              "x": 1325.1950578649594,
+              "y": 903.9999967580486
+            },
+            {
+              "id": "f4242f9c-b1e1-5c41-9b53-ad745607f126",
+              "type": "point",
+              "x": 1412.9997503303566,
+              "y": 903.9999967580486
+            },
+            {
+              "id": "34b8501b-d613-5c88-b39b-e4995da5398a",
+              "type": "point",
+              "x": 1412.9997503303566,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "c63c46a0-3623-5c75-a6b0-d8719091d107",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "99e89a6c-1c1d-5759-830e-452aaa8299de",
+          "activeWidgetId": "d029cc50-6283-514b-a380-ed0a88a54fad",
+          "point": {
+            "x": 1325.1950578649594,
+            "y": 903.9999967580486
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "db8470c9-bcd0-59e8-93ba-7d5c00e02035": {
+        "id": "1e33f25b-e30a-575c-b834-3c7781efef96",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "103a1650-388e-5b67-8e29-942238d15941",
+              "type": "point",
+              "x": 1325.1950578649594,
+              "y": 1011.9532735518093
+            },
+            {
+              "id": "60ee35af-2172-5875-85b3-5126a6eb185e",
+              "type": "point",
+              "x": 1412.9997503303566,
+              "y": 1011.9532735518093
+            },
+            {
+              "id": "b3ef4eda-1e40-5e3f-9826-b19eb0ec398a",
+              "type": "point",
+              "x": 1412.9997503303566,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "8066d10e-b2a8-548d-8002-62dd75b8b644",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "f7d02902-d22f-5b3d-bf08-cc47498a3700",
+          "activeWidgetId": "d029cc50-6283-514b-a380-ed0a88a54fad",
+          "point": {
+            "x": 1325.1950578649594,
+            "y": 1011.9532735518093
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "cf278b72-9d65-5abd-b289-3d5865314be7": {
+        "id": "71e64c96-46db-5ea8-b85b-adefdddaf640",
+        "type": "set-variable",
+        "widgetType": "activity",
+        "label": "MarkEmailAttempt",
+        "point": {
+          "x": 610,
+          "y": 250
+        },
+        "ports": [
+          {
+            "portId": "18c40380-ac49-5691-8561-3fc9cc0c40cb",
+            "isSourcePort": true,
+            "linkId": "f039d0d2-29eb-5057-9c34-6bf23d880a2e",
+            "type": "arrow",
+            "links": [
+              "f039d0d2-29eb-5057-9c34-6bf23d880a2e"
+            ],
+            "properties": {
+              "x": 600.8043881021586,
+              "name": "in",
+              "y": 264.0000858338235,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "646b3fb8-0871-57d7-a89b-b70035b6367e",
+            "isSourcePort": false,
+            "linkId": "8d26b8b0-874f-5f72-95cf-e58a091b140d",
+            "type": "arrow",
+            "links": [
+              "8d26b8b0-874f-5f72-95cf-e58a091b140d"
+            ],
+            "properties": {
+              "x": 775.1949147670871,
+              "name": "out",
+              "y": 264.0000858338235,
+              "label": "out",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "fefd6267-3151-521c-9631-7c8f43eab4bd",
+            "isSourcePort": false,
+            "linkId": "ada80b6e-3683-543b-880f-f988e7a04f38",
+            "type": "arrow",
+            "links": [
+              "ada80b6e-3683-543b-880f-f988e7a04f38"
+            ],
+            "properties": {
+              "x": 775.1949147670871,
+              "name": "error",
+              "y": 391.95312523285565,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "srcVariable": "email_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "unknown",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "MarkEmailAttempt",
+          "setTo": "set-to-literal",
+          "expr": "unknown",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "unknown",
+              "literal": "unknown",
+              "srcVariable": "email_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "51adb337-082e-5763-ad2f-57af2e867084": {
+        "id": "f039d0d2-29eb-5057-9c34-6bf23d880a2e",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "0fea19cd-864f-5763-9cd7-34127d60c76d",
+              "type": "point",
+              "x": 505.1950879963333,
+              "y": 347.95328899021547
+            },
+            {
+              "id": "e88d6ca6-1e5f-5649-927c-4a9f7f7d0035",
+              "type": "point",
+              "x": 552.9997380492459,
+              "y": 347.95328899021547
+            },
+            {
+              "id": "919f0dd5-e385-54ac-ba6e-6391e9674ca4",
+              "type": "point",
+              "x": 552.9997380492459,
+              "y": 264.0000858338235
+            },
+            {
+              "id": "08b65c37-5c7f-5226-a06d-4ecf9f2bf5bd",
+              "type": "point",
+              "x": 600.8043881021586,
+              "y": 264.0000858338235
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "73fb27a3-323a-573d-9f41-fdb5c8ebdaa5",
+          "activeWidgetId": "c6cbb975-ddd7-5db6-bf85-bbe67a7db546",
+          "point": {
+            "x": 505.1950879963333,
+            "y": 347.95328899021547
+          }
+        },
+        "targetPort": {
+          "id": "18c40380-ac49-5691-8561-3fc9cc0c40cb",
+          "activeWidgetId": "71e64c96-46db-5ea8-b85b-adefdddaf640",
+          "point": {
+            "x": 600.8043881021586,
+            "y": 264.0000858338235
+          }
+        }
+      },
+      "c0ec8b34-d71c-5fb0-ac55-95f3dfa7bd4b": {
+        "id": "8d26b8b0-874f-5f72-95cf-e58a091b140d",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "a49b5415-e7e6-5796-8348-17080e00b74e",
+              "type": "point",
+              "x": 775.1949147670871,
+              "y": 264.0000858338235
+            },
+            {
+              "id": "2eb2f43f-f8a3-50e3-bb31-571e2d001ff7",
+              "type": "point",
+              "x": 815.4997888894015,
+              "y": 264.0000858338235
+            },
+            {
+              "id": "1a5c69b4-536d-5854-b715-e91a02ce4d5d",
+              "type": "point",
+              "x": 815.4997888894015,
+              "y": 264.0000858338235
+            },
+            {
+              "id": "58e9c1e1-b713-5d6d-86f8-80725e9fa71b",
+              "type": "point",
+              "x": 855.804663011716,
+              "y": 264.0000858338235
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "646b3fb8-0871-57d7-a89b-b70035b6367e",
+          "activeWidgetId": "71e64c96-46db-5ea8-b85b-adefdddaf640",
+          "point": {
+            "x": 775.1949147670871,
+            "y": 264.0000858338235
+          }
+        },
+        "targetPort": {
+          "id": "9c375580-7a15-5567-9e00-526a78e8a766",
+          "activeWidgetId": "9bec320c-70d5-53e9-9cff-0e7ddde47812",
+          "point": {
+            "x": 855.804663011716,
+            "y": 264.0000858338235
+          }
+        }
+      },
+      "2badfb66-f75e-54fa-a2ea-e7d036f0c61b": {
+        "id": "caa8a482-5f0b-55d5-9ec9-4dbaa02a0b42",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "c6100e6d-ea8e-5bf4-9e65-cda0e6361478",
+              "type": "point",
+              "x": 505.1950879963333,
+              "y": 381.8594708855253
+            },
+            {
+              "id": "9289c46e-8129-516d-8e6f-5f7777af1388",
+              "type": "point",
+              "x": 417.9998095981823,
+              "y": 381.8594708855253
+            },
+            {
+              "id": "9ac399f5-2c1d-53fb-9c05-72575961cb73",
+              "type": "point",
+              "x": 417.9998095981823,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "64ab2b37-82dd-5bb1-8f30-f00793d48e94",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "47d1f6e0-b0e7-5bc2-98db-abe1c122bdc2",
+          "activeWidgetId": "c6cbb975-ddd7-5db6-bf85-bbe67a7db546",
+          "point": {
+            "x": 505.1950879963333,
+            "y": 381.8594708855253
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "1c307d3e-c75e-54b0-a8f5-710898c536e6": {
+        "id": "abc3d118-81d8-500e-a499-725c0bbc9a0f",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "273a6dcd-268d-5beb-bdbc-c859195e09ae",
+              "type": "point",
+              "x": 505.1950879963333,
+              "y": 439.76572641820394
+            },
+            {
+              "id": "22995556-4917-5bd9-83b5-75bdfd2bf6a2",
+              "type": "point",
+              "x": 417.9998095981823,
+              "y": 439.76572641820394
+            },
+            {
+              "id": "c62a7da2-0aaa-5e43-8ef7-09c498b2fb8b",
+              "type": "point",
+              "x": 417.9998095981823,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "618bd54d-2b61-58a2-aa51-c3b569ee9220",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "12839fcd-86a9-517c-ac81-30a00edf9d82",
+          "activeWidgetId": "c6cbb975-ddd7-5db6-bf85-bbe67a7db546",
+          "point": {
+            "x": 505.1950879963333,
+            "y": 439.76572641820394
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "41f4bf92-0aea-55d0-a057-8ac635ed17f5": {
+        "id": "ada80b6e-3683-543b-880f-f988e7a04f38",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "cd457c07-3a3e-5af8-bdb7-f07da5130001",
+              "type": "point",
+              "x": 775.1949147670871,
+              "y": 391.95312523285565
+            },
+            {
+              "id": "d3edf748-136a-57f2-93cc-7aa0915abb8c",
+              "type": "point",
+              "x": 552.9997229835592,
+              "y": 391.95312523285565
+            },
+            {
+              "id": "3c791e49-108b-59c5-b3ae-7cb1dfac4543",
+              "type": "point",
+              "x": 552.9997229835592,
+              "y": 686.0000847772837
+            },
+            {
+              "id": "1c2e4800-c80d-5597-9025-9d1f1275e299",
+              "type": "point",
+              "x": 330.8045312000313,
+              "y": 686.0000847772837
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "fefd6267-3151-521c-9631-7c8f43eab4bd",
+          "activeWidgetId": "71e64c96-46db-5ea8-b85b-adefdddaf640",
+          "point": {
+            "x": 775.1949147670871,
+            "y": 391.95312523285565
+          }
+        },
+        "targetPort": {
+          "id": "db64850f-c3f7-5bcc-a7aa-9f7b5dfe4ae8",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 330.8045312000313,
+            "y": 686.0000847772837
+          }
+        }
+      },
+      "0932426a-083d-58bc-8ebb-cc8b05b512b5": {
+        "id": "0580b149-7cae-5b61-87f0-9924c42f02e8",
+        "type": "set-variable",
+        "widgetType": "activity",
+        "label": "MarkSMSAttempt",
+        "point": {
+          "x": 610,
+          "y": 670
+        },
+        "ports": [
+          {
+            "portId": "396eca14-66c0-51b4-b3c1-d97afc84e683",
+            "isSourcePort": true,
+            "linkId": "ea4bbcb9-398e-5d05-b6bc-dbd21ee3116b",
+            "type": "arrow",
+            "links": [
+              "ea4bbcb9-398e-5d05-b6bc-dbd21ee3116b"
+            ],
+            "properties": {
+              "x": 600.8048061095883,
+              "name": "in",
+              "y": 684.0000412959362,
+              "label": "in",
+              "alignment": "left"
+            }
+          },
+          {
+            "portId": "6c149f4f-4241-595e-a5d9-21c0e0e63bc2",
+            "isSourcePort": false,
+            "linkId": "4aaa533a-f401-5569-94a6-57b5c1b2f668",
+            "type": "arrow",
+            "links": [
+              "4aaa533a-f401-5569-94a6-57b5c1b2f668"
+            ],
+            "properties": {
+              "x": 775.1953327745164,
+              "name": "out",
+              "y": 684.0000412959362,
+              "label": "out",
+              "alignment": "right"
+            }
+          },
+          {
+            "portId": "3a53ef4f-4374-5ead-a36d-0ecfb54595ce",
+            "isSourcePort": false,
+            "linkId": "61228081-9f0c-5c1b-8a0f-bc90eede0836",
+            "type": "arrow",
+            "links": [
+              "61228081-9f0c-5c1b-8a0f-bc90eede0836"
+            ],
+            "properties": {
+              "x": 775.1953327745164,
+              "name": "error",
+              "y": 791.9533180896967,
+              "label": "error",
+              "alignment": "right"
+            }
+          }
+        ],
+        "properties": {
+          "srcVariable": "sms_status",
+          "srcVariableType": "STRING",
+          "activityName": "set-variable",
+          "literal": "unknown",
+          "activityId": "set-variable",
+          "activityVersionNumber": null,
+          "name": "MarkSMSAttempt",
+          "setTo": "set-to-literal",
+          "expr": "unknown",
+          "flowDecryptAccess": true,
+          "activityType": "logic",
+          "setVariablesArray": [
+            {
+              "setTo": "set-to-literal",
+              "srcVariableType": "STRING",
+              "literal_invalid_error": false,
+              "expr": "unknown",
+              "literal": "unknown",
+              "srcVariable": "sms_status"
+            }
+          ],
+          "literal_invalid_error": false
+        }
+      },
+      "db71aba7-1ef8-553a-a1f2-8485a2a27f10": {
+        "id": "ea4bbcb9-398e-5d05-b6bc-dbd21ee3116b",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "d8919e06-be15-50b3-bc65-8985f60565a8",
+              "type": "point",
+              "x": 505.1950578649594,
+              "y": 767.953244452328
+            },
+            {
+              "id": "a4c40cb2-6e2a-5379-8e32-a13b4885e788",
+              "type": "point",
+              "x": 552.9999319872738,
+              "y": 767.953244452328
+            },
+            {
+              "id": "ddd75dbb-b833-52e6-94a9-ee532c99f117",
+              "type": "point",
+              "x": 552.9999319872738,
+              "y": 684.0000412959362
+            },
+            {
+              "id": "ee13857c-c20e-5215-bf72-5d54113fd3af",
+              "type": "point",
+              "x": 600.8048061095883,
+              "y": 684.0000412959362
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "d12f7d25-eba7-5052-ab4a-ede12d86d925",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 505.1950578649594,
+            "y": 767.953244452328
+          }
+        },
+        "targetPort": {
+          "id": "396eca14-66c0-51b4-b3c1-d97afc84e683",
+          "activeWidgetId": "0580b149-7cae-5b61-87f0-9924c42f02e8",
+          "point": {
+            "x": 600.8048061095883,
+            "y": 684.0000412959362
+          }
+        }
+      },
+      "f8f2b60e-dd76-5e00-b549-33d44fda9f26": {
+        "id": "4aaa533a-f401-5569-94a6-57b5c1b2f668",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "cf34c034-ea51-59e8-9310-0a6dcfe7ef67",
+              "type": "point",
+              "x": 775.1953327745164,
+              "y": 684.0000412959362
+            },
+            {
+              "id": "0366aec9-24a5-50ee-bb0b-999e7c15b3f8",
+              "type": "point",
+              "x": 815.499982827429,
+              "y": 684.0000412959362
+            },
+            {
+              "id": "a262b6c2-f4f0-5104-b2fd-4be808dfccdc",
+              "type": "point",
+              "x": 815.499982827429,
+              "y": 684.0000412959362
+            },
+            {
+              "id": "f98cac30-75bf-5653-ba6c-1c9f01ec2c0c",
+              "type": "point",
+              "x": 855.8046328803416,
+              "y": 684.0000412959362
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "6c149f4f-4241-595e-a5d9-21c0e0e63bc2",
+          "activeWidgetId": "0580b149-7cae-5b61-87f0-9924c42f02e8",
+          "point": {
+            "x": 775.1953327745164,
+            "y": 684.0000412959362
+          }
+        },
+        "targetPort": {
+          "id": "629eb264-b6ce-536d-95ff-56c378accace",
+          "activeWidgetId": "e6b33a1d-fd00-5d87-86c7-2fae7f5a04d3",
+          "point": {
+            "x": 855.8046328803416,
+            "y": 684.0000412959362
+          }
+        }
+      },
+      "b3f996c8-34bb-5520-bfbb-b8fc5a9ee101": {
+        "id": "6068bea0-34e0-52fa-93df-1dbaa88b61ba",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "d78cbef4-f9da-5815-9f50-ea972d182807",
+              "type": "point",
+              "x": 505.1950578649594,
+              "y": 801.8594263476379
+            },
+            {
+              "id": "1541f6cf-538f-51cc-bd13-529ddc39b372",
+              "type": "point",
+              "x": 1002.9997503303566,
+              "y": 801.8594263476379
+            },
+            {
+              "id": "d3fa8941-a2d3-5cba-abed-7acebb3d33df",
+              "type": "point",
+              "x": 1002.9997503303566,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "f39c14e1-40b3-5a6e-8e06-7b51717cd915",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "152f5777-737a-5d22-8b1c-04e5f8ec5eff",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 505.1950578649594,
+            "y": 801.8594263476379
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "5ec7ffcb-7b92-5ef0-92a8-3108ef388f73": {
+        "id": "da7adb65-def3-5b71-b6e4-941537b48dc2",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "0c78ad78-06b8-5ab9-a83b-5655b0ab0afd",
+              "type": "point",
+              "x": 505.1950578649594,
+              "y": 859.7656818803165
+            },
+            {
+              "id": "1107313f-a25e-5d52-aef1-d0dd2cc43de1",
+              "type": "point",
+              "x": 1002.9997503303566,
+              "y": 859.7656818803165
+            },
+            {
+              "id": "6efeca52-7388-556e-a21c-7cdc8e04e078",
+              "type": "point",
+              "x": 1002.9997503303566,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "2b9bf0b5-5b02-55a8-8c91-d773cd81d559",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "1bce40e7-c8b3-5647-b099-da4feba9d0b0",
+          "activeWidgetId": "5fae55cd-cd69-5639-a757-cc3e48ba2652",
+          "point": {
+            "x": 505.1950578649594,
+            "y": 859.7656818803165
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "6286327d-572e-5ced-9ef7-23b95f9149be": {
+        "id": "61228081-9f0c-5c1b-8a0f-bc90eede0836",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-cancel-normal)",
+          "points": [
+            {
+              "id": "be45d832-147c-5f61-a20e-c94642fbdac0",
+              "type": "point",
+              "x": 775.1953327745164,
+              "y": 791.9533180896967
+            },
+            {
+              "id": "22ea4f84-3103-5db5-82cb-d747820791f6",
+              "type": "point",
+              "x": 1137.9998877851351,
+              "y": 791.9533180896967
+            },
+            {
+              "id": "05ff3c47-cd78-5e4c-8a4f-da0c5c27e344",
+              "type": "point",
+              "x": 1137.9998877851351,
+              "y": 683.9999448367066
+            },
+            {
+              "id": "aa8feec8-8b49-5829-87c4-dd7b7a99767e",
+              "type": "point",
+              "x": 1500.8044427957539,
+              "y": 683.9999448367066
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "3a53ef4f-4374-5ead-a36d-0ecfb54595ce",
+          "activeWidgetId": "0580b149-7cae-5b61-87f0-9924c42f02e8",
+          "point": {
+            "x": 775.1953327745164,
+            "y": 791.9533180896967
+          }
+        },
+        "targetPort": {
+          "id": "2038aff1-2f60-5248-b1b7-331e8cfdedbf",
+          "activeWidgetId": "20bc1736-9296-529a-bbf3-b7d865d048b1",
+          "point": {
+            "x": 1500.8044427957539,
+            "y": 683.9999448367066
+          }
+        }
+      },
+      "4cafb96c-90e0-5f5d-bd69-dee44be8029e": {
+        "id": "23fcd1be-6445-5439-bdea-3608efecd8a2",
+        "type": "arrow",
+        "widgetType": "link",
+        "label": "",
+        "properties": {
+          "curvyness": 50,
+          "selected": false,
+          "color": "var(--mds-color-theme-outline-theme-normal)",
+          "points": [
+            {
+              "id": "d6fd3363-9f23-5b70-8159-d86e3713748b",
+              "type": "point",
+              "x": 225.19527005061718,
+              "y": 340.0003239000491
+            },
+            {
+              "id": "ef2d498f-84a0-5c90-81e4-a8e2182d66ea",
+              "type": "point",
+              "x": 277.9999156910112,
+              "y": 340.0003239000491
+            },
+            {
+              "id": "18ef5fc4-6cbc-5c73-95fc-533b1a352d3d",
+              "type": "point",
+              "x": 277.9999156910112,
+              "y": 265.99990524576947
+            },
+            {
+              "id": "4972cc0c-347f-59a6-afd1-a909226a2b69",
+              "type": "point",
+              "x": 330.80456133140524,
+              "y": 265.99990524576947
+            }
+          ],
+          "width": 2,
+          "selectedColor": "var(--mds-color-theme-outline-theme-normal)"
+        },
+        "points": [],
+        "sourcePort": {
+          "id": "ff25284a-8f67-535e-b029-42e94724aa20",
+          "activeWidgetId": "c2ece11f-2143-5617-a30e-3f0ff06adc9d",
+          "point": {
+            "x": 225.19527005061718,
+            "y": 340.0003239000491
+          }
+        },
+        "targetPort": {
+          "id": "1b90eb7f-7ff3-5ee4-ae9c-897a52670016",
+          "activeWidgetId": "c6cbb975-ddd7-5db6-bf85-bbe67a7db546",
+          "point": {
+            "x": 330.80456133140524,
+            "y": 265.99990524576947
+          }
+        }
+      }
+    },
+    "properties": {
+      "offsetX": 20,
+      "offsetY": 20,
+      "zoom": 75,
+      "gridSize": 20
+    }
+  },
+  "variableOrders": {
+    "pop-over": [
+      {
+        "name": "ani",
+        "variableSeq": "0",
+        "desktopLabel": "Phone Number"
+      },
+      {
+        "name": "dn",
+        "variableSeq": "1",
+        "desktopLabel": "DNIS"
+      },
+      {
+        "name": "virtualTeamName",
+        "variableSeq": "2",
+        "desktopLabel": "Queue Name"
+      }
+    ],
+    "interaction-panel": []
+  },
+  "flowId": "",
+  "eventFlows": {
+    "eventsMap": {
+      "GLOBAL_EVENTS": {
+        "id": "d054e7d1-e56f-5874-a07a-7da15e913675",
+        "name": "name",
+        "description": "description",
+        "process": {
+          "activities": {
+            "ff7c1123-840e-55f0-ab73-0756546f8dc2": {
+              "id": "ff7c1123-840e-55f0-ab73-0756546f8dc2",
+              "name": "AgentContactAssigned",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentAccepted",
+                "iconDiagram": "icon-assign-host-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5f354a0c6fb8c44e97ccb30d",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "AgentContactAssigned",
+                "name": "AgentContactAssigned",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentAccepted",
+                "activityType": "logic"
+              }
+            },
+            "2896e427-de60-59f1-8475-17e074627c89": {
+              "id": "2896e427-de60-59f1-8475-17e074627c89",
+              "name": "GlobalErrorHandling",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "OnGlobalError",
+                "iconDiagram": "icon-warning-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "627c0663e98eca854178bba6",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "GlobalErrorHandling",
+                "name": "GlobalErrorHandling",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "OnGlobalError",
+                "activityType": "logic"
+              }
+            },
+            "7659b47d-4119-5ddf-b595-fd98c2b28812": {
+              "id": "7659b47d-4119-5ddf-b595-fd98c2b28812",
+              "name": "ContactEnded",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactEnded",
+                "iconDiagram": "icon-cancel-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5f354a336fb8c44e97ccb30e",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactEnded",
+                "name": "ContactEnded",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactEnded",
+                "activityType": "logic"
+              }
+            },
+            "068b3a5c-d475-5a69-a750-50109ea3b352": {
+              "id": "068b3a5c-d475-5a69-a750-50109ea3b352",
+              "name": "AgentOfferContact",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentOffered",
+                "iconDiagram": "icon-assign-privilege-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "637da544c02b556cf406d192",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "AgentOfferContact",
+                "name": "AgentOfferContact",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentOffered",
+                "activityType": "logic"
+              }
+            },
+            "e9ce44c9-815b-5669-8c5a-01309f4096bc": {
+              "id": "e9ce44c9-815b-5669-8c5a-01309f4096bc",
+              "name": "ContactPredial",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "PreDial",
+                "iconDiagram": "icon-speed-dial-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "63c914bebfee4622076922b1",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactPredial",
+                "name": "ContactPredial",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "PreDial",
+                "activityType": "logic"
+              }
+            },
+            "e8892b43-ed25-5b32-803c-1330c862a583": {
+              "id": "e8892b43-ed25-5b32-803c-1330c862a583",
+              "name": "ContactOutboundCampaignResult",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "OutboundCampaignCallResult",
+                "iconDiagram": "icon-outgoing-call-legacy-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "64b7b425b244045d52e05fe4",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactOutboundCampaignResult",
+                "name": "ContactOutboundCampaignResult",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "OutboundCampaignCallResult",
+                "activityType": "logic"
+              }
+            },
+            "008a9f34-2416-538d-adac-9ef2fb3576c2": {
+              "id": "008a9f34-2416-538d-adac-9ef2fb3576c2",
+              "name": "ContactAniUpdated",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactAniUpdated",
+                "iconDiagram": "icon-contact-card-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "97b7b425a244045d52e97fe4",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactAniUpdated",
+                "name": "ContactAniUpdated",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactAniUpdated",
+                "activityType": "logic"
+              }
+            },
+            "5105d709-1745-5781-b206-0d9de2699935": {
+              "id": "5105d709-1745-5781-b206-0d9de2699935",
+              "name": "ContactCallbackFailed",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "CallbackFailed",
+                "iconDiagram": "icon-handset-alert-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "64461525b1a88734caf6c25b",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactCallbackFailed",
+                "name": "ContactCallbackFailed",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "CallbackFailed",
+                "activityType": "logic"
+              }
+            },
+            "b1bfa62d-3bed-5ef9-a7f0-a623dd47fe7c": {
+              "id": "b1bfa62d-3bed-5ef9-a7f0-a623dd47fe7c",
+              "name": "ContactReservationStarted",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactReservationStarted",
+                "iconDiagram": "icon-outgoing-call-legacy_16",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "662bea23e3d8e82738b2432d",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactReservationStarted",
+                "name": "ContactReservationStarted",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactReservationStarted",
+                "activityType": "logic"
+              }
+            },
+            "97c764fe-404b-5e1e-b5aa-dab25ff41e26": {
+              "id": "97c764fe-404b-5e1e-b5aa-dab25ff41e26",
+              "name": "FCAsk(ContactLastAgentRemoved)",
+              "group": "event",
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentDisconnected",
+                "iconDiagram": "icon-headset-muted-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5ffeafa86a7eff72a481c4b5",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "FCAsk(ContactLastAgentRemoved)",
+                "name": "FCAsk(ContactLastAgentRemoved)",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentDisconnected",
+                "activityType": "logic"
+              }
+            }
+          },
+          "links": []
+        },
+        "onEvents": {
+          "AgentContactAssigned": "ff7c1123-840e-55f0-ab73-0756546f8dc2",
+          "GlobalErrorHandling": "2896e427-de60-59f1-8475-17e074627c89",
+          "ContactEnded": "7659b47d-4119-5ddf-b595-fd98c2b28812",
+          "AgentOfferContact": "068b3a5c-d475-5a69-a750-50109ea3b352",
+          "ContactPredial": "e9ce44c9-815b-5669-8c5a-01309f4096bc",
+          "ContactOutboundCampaignResult": "e8892b43-ed25-5b32-803c-1330c862a583",
+          "ContactAniUpdated": "008a9f34-2416-538d-adac-9ef2fb3576c2",
+          "ContactCallbackFailed": "5105d709-1745-5781-b206-0d9de2699935",
+          "ContactReservationStarted": "b1bfa62d-3bed-5ef9-a7f0-a623dd47fe7c",
+          "FCAsk(ContactLastAgentRemoved)": "97c764fe-404b-5e1e-b5aa-dab25ff41e26"
+        },
+        "diagram": {
+          "widgets": {
+            "ff7c1123-840e-55f0-ab73-0756546f8dc2": {
+              "id": "91fe82cf-4d58-55e6-a18e-c279f7df5d03",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "AgentContactAssigned",
+              "point": {
+                "x": 50,
+                "y": 940
+              },
+              "ports": [
+                {
+                  "portId": "fd1d3051-c555-5c30-9e4c-a99be35ab2eb",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 215.1953125,
+                    "name": "out",
+                    "y": 954,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentAccepted",
+                "iconDiagram": "icon-assign-host-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5f354a0c6fb8c44e97ccb30d",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "AgentContactAssigned",
+                "name": "AgentContactAssigned",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentAccepted",
+                "activityType": "logic"
+              }
+            },
+            "2896e427-de60-59f1-8475-17e074627c89": {
+              "id": "b750770c-835b-5913-ac73-8ddcf19f4322",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "GlobalErrorHandling",
+              "point": {
+                "x": 330,
+                "y": 940
+              },
+              "ports": [
+                {
+                  "portId": "07304478-a306-55f9-90b2-96ebc8a60ab0",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 495.1953125,
+                    "name": "out",
+                    "y": 954,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "OnGlobalError",
+                "iconDiagram": "icon-warning-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "627c0663e98eca854178bba6",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "GlobalErrorHandling",
+                "name": "GlobalErrorHandling",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "OnGlobalError",
+                "activityType": "logic"
+              }
+            },
+            "7659b47d-4119-5ddf-b595-fd98c2b28812": {
+              "id": "7f53dfbf-a2e9-5bcc-9fa5-56b92acf4ecb",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactEnded",
+              "point": {
+                "x": 610,
+                "y": 940
+              },
+              "ports": [
+                {
+                  "portId": "75407775-a17c-52e0-b37d-005cabfce102",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 775.1953125,
+                    "name": "out",
+                    "y": 954,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactEnded",
+                "iconDiagram": "icon-cancel-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5f354a336fb8c44e97ccb30e",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactEnded",
+                "name": "ContactEnded",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactEnded",
+                "activityType": "logic"
+              }
+            },
+            "068b3a5c-d475-5a69-a750-50109ea3b352": {
+              "id": "b4f963d7-f1cb-530a-bbac-9b07dd4a31dc",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "AgentOfferContact",
+              "point": {
+                "x": 890,
+                "y": 940
+              },
+              "ports": [
+                {
+                  "portId": "86c00054-7bf5-5ae8-8389-1f3aee2d896c",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 1055.1953125,
+                    "name": "out",
+                    "y": 954,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentOffered",
+                "iconDiagram": "icon-assign-privilege-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "637da544c02b556cf406d192",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "AgentOfferContact",
+                "name": "AgentOfferContact",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentOffered",
+                "activityType": "logic"
+              }
+            },
+            "e9ce44c9-815b-5669-8c5a-01309f4096bc": {
+              "id": "58472e2c-68c8-5316-81f8-08764af65626",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactPredial",
+              "point": {
+                "x": 50,
+                "y": 1180
+              },
+              "ports": [
+                {
+                  "portId": "631a3376-ef6d-584d-871f-61cbe7029550",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 215.1953125,
+                    "name": "out",
+                    "y": 1194,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "PreDial",
+                "iconDiagram": "icon-speed-dial-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "63c914bebfee4622076922b1",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactPredial",
+                "name": "ContactPredial",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "PreDial",
+                "activityType": "logic"
+              }
+            },
+            "e8892b43-ed25-5b32-803c-1330c862a583": {
+              "id": "628f62fc-82a3-5c0f-920e-6fc965920bf5",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactOutboundCampaignResult",
+              "point": {
+                "x": 330,
+                "y": 1180
+              },
+              "ports": [
+                {
+                  "portId": "5f430771-3f6c-5ac6-98e9-69e493b3e9a6",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 495.1953125,
+                    "name": "out",
+                    "y": 1194,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "OutboundCampaignCallResult",
+                "iconDiagram": "icon-outgoing-call-legacy-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "64b7b425b244045d52e05fe4",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactOutboundCampaignResult",
+                "name": "ContactOutboundCampaignResult",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "OutboundCampaignCallResult",
+                "activityType": "logic"
+              }
+            },
+            "008a9f34-2416-538d-adac-9ef2fb3576c2": {
+              "id": "8a579527-f4cb-5f5e-a556-397a1f708f01",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactAniUpdated",
+              "point": {
+                "x": 610,
+                "y": 1180
+              },
+              "ports": [
+                {
+                  "portId": "bb868f6f-176d-50c7-9932-0af3e9e4740c",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 775.1953125,
+                    "name": "out",
+                    "y": 1194,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactAniUpdated",
+                "iconDiagram": "icon-contact-card-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "97b7b425a244045d52e97fe4",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactAniUpdated",
+                "name": "ContactAniUpdated",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactAniUpdated",
+                "activityType": "logic"
+              }
+            },
+            "5105d709-1745-5781-b206-0d9de2699935": {
+              "id": "7e834e4b-d356-5946-af98-d651be587de4",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactCallbackFailed",
+              "point": {
+                "x": 890,
+                "y": 1180
+              },
+              "ports": [
+                {
+                  "portId": "bfe7aa9a-d22c-55cb-9468-85e10ba51c16",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 1055.1953125,
+                    "name": "out",
+                    "y": 1194,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "CallbackFailed",
+                "iconDiagram": "icon-handset-alert-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "64461525b1a88734caf6c25b",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactCallbackFailed",
+                "name": "ContactCallbackFailed",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "CallbackFailed",
+                "activityType": "logic"
+              }
+            },
+            "b1bfa62d-3bed-5ef9-a7f0-a623dd47fe7c": {
+              "id": "92753ad3-6194-5acd-a222-a055fc3ff314",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "ContactReservationStarted",
+              "point": {
+                "x": 50,
+                "y": 1420
+              },
+              "ports": [
+                {
+                  "portId": "fff7370b-c8fc-56a4-b551-205f8e858e49",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 215.1953125,
+                    "name": "out",
+                    "y": 1434,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "ContactReservationStarted",
+                "iconDiagram": "icon-outgoing-call-legacy_16",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "662bea23e3d8e82738b2432d",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "ContactReservationStarted",
+                "name": "ContactReservationStarted",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "ContactReservationStarted",
+                "activityType": "logic"
+              }
+            },
+            "97c764fe-404b-5e1e-b5aa-dab25ff41e26": {
+              "id": "4769f93a-a5d4-5cf3-b305-ddd123654744",
+              "type": "event",
+              "widgetType": "activity",
+              "label": "FCAsk(ContactLastAgentRemoved)",
+              "point": {
+                "x": 330,
+                "y": 1420
+              },
+              "ports": [
+                {
+                  "portId": "3015f1a1-fc9a-57c3-9195-435b2dd88ca6",
+                  "isSourcePort": false,
+                  "linkId": null,
+                  "type": "arrow",
+                  "links": [],
+                  "properties": {
+                    "x": 495.1953125,
+                    "name": "out",
+                    "y": 1434,
+                    "label": "out",
+                    "alignment": "right"
+                  }
+                }
+              ],
+              "properties": {
+                "eventSourceId": "5eff0e2eb10162499bc9f932",
+                "eventSourceName": "WebexContactCenter",
+                "displayName": "AgentDisconnected",
+                "iconDiagram": "icon-headset-muted-bold_20",
+                "activityName": "Event",
+                "activityId": "event",
+                "eventSpecificationId": "5ffeafa86a7eff72a481c4b5",
+                "activityVersionNumber": null,
+                "eventSpecificationName": "FCAsk(ContactLastAgentRemoved)",
+                "name": "FCAsk(ContactLastAgentRemoved)",
+                "eventClassificationId": "5f10475cf021306e89e1692c",
+                "eventClassificationName": "VoiceInteractions",
+                "event": "AgentDisconnected",
+                "activityType": "logic"
+              }
+            }
+          },
+          "properties": {
+            "offsetX": 20,
+            "offsetY": 20,
+            "zoom": 75,
+            "gridSize": 20
+          }
+        }
+      }
+    },
+    "properties": {
+      "zoom": 100,
+      "__typename": "EventFlowProperties"
+    },
+    "__typename": "EventFlowMap"
+  },
+  "runtimeVariables": [],
+  "validating": false,
+  "persist": true,
+  "validationResults": [],
+  "createdBy": "",
+  "createdDate": "",
+  "lastModifiedBy": "",
+  "lastModifiedDate": "",
+  "settings": [
+    {
+      "name": "flowDecryptAccess",
+      "value": "true",
+      "type": "BOOLEAN",
+      "group": "decryption",
+      "__typename": "FlowVersionSetting"
+    }
+  ],
+  "flowOutcome": null,
+  "associatedChannels": [],
+  "__typename": "FlowVersionExport"
+}

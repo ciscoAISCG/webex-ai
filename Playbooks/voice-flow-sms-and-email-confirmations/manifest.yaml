@@ -31,8 +31,10 @@ keywords:
   - campaign
 
 artifacts:
-  flows: []
-  settings: []
+  flows:
+    - exports/voice-confirmation-channel-test.json
+  settings:
+    - settings/voice-confirmation-contract.example.json
   samples: []
   tests: []
 
