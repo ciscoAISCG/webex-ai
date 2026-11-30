@@ -30,8 +30,10 @@ keywords:
   - customer-journey
 
 artifacts:
-  flows: []
-  settings: []
+  flows:
+    - exports/returning-caller-voice-test.json
+  settings:
+    - settings/ai-memory-test.example.json
   samples: []
   tests: []
 
