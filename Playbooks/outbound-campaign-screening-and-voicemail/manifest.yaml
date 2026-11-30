@@ -1,0 +1,43 @@
+# Proposed classifications and ownership. For review.
+# last_validated is the latest cited lab evidence date. See the README for runtime gaps.
+schema_version: 2
+id: outbound-campaign-screening-and-voicemail
+date_added: "2026-11-30"
+title: "Handle call screening and voicemail in Webex outbound campaigns"
+summary: "Route detected voicemail to an approved callback message and test live pickup and handset screening with a Webex outbound IVR campaign."
+
+classification:
+  channels:
+    - voice
+  features:
+    - ai-agent-autonomous-voice
+  customer_journeys:
+    - proactive-notifications
+
+complexity: intermediate
+last_validated: "2026-11-29"
+
+ownership:
+  owner: "Krishna Tyagi"
+  maintaining_team: fde-team
+
+keywords:
+  - outbound-campaign
+  - call-screening
+  - answering-machine-detection
+  - voicemail
+
+artifacts:
+  flows: []
+  settings: []
+  samples: []
+  tests: []
+
+validation:
+  environment: "Isolated Webex outbound IVR campaign, voice AI agent, and a controlled test handset."
+  expected_result: "Full callback message on the AMD path. Verify direct pickup and screening on the intended handset and engine before rollout."
+
+security:
+  customer_data_removed: true
+  credentials_removed: true
+  tenant_identifiers_removed: true
