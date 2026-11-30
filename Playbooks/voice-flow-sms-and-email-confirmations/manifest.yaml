@@ -1,0 +1,46 @@
+# Proposed classifications and ownership. For review.
+# last_validated is the latest cited lab evidence date. See the README for runtime gaps.
+schema_version: 2
+id: voice-flow-sms-and-email-confirmations
+date_added: "2026-11-30"
+title: "Send SMS and email confirmations from Webex Voice Flow"
+summary: "Use one Voice Flow contract for requested SMS and email confirmations on inbound and outbound campaign calls."
+
+classification:
+  channels:
+    - voice
+    - sms
+    - email
+  features:
+    - ai-agent-autonomous-voice
+  customer_journeys:
+    - proactive-notifications
+
+complexity: intermediate
+last_validated: "2026-11-28"
+
+ownership:
+  owner: "Krishna Tyagi"
+  maintaining_team: fde-team
+
+keywords:
+  - voice-flow
+  - sms-confirmation
+  - email-confirmation
+  - source-flow-fulfillment
+  - campaign
+
+artifacts:
+  flows: []
+  settings: []
+  samples: []
+  tests: []
+
+validation:
+  environment: "Webex Contact Center Voice Flow with supported native Send SMS and Send Email, authorized sender assets, a test handset and inbox."
+  expected_result: "Only approved channels send to verified recipients. Confirm both messages contain the same saved reference and track each delivery outcome separately."
+
+security:
+  customer_data_removed: true
+  credentials_removed: true
+  tenant_identifiers_removed: true

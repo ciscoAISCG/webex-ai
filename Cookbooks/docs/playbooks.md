@@ -23,6 +23,7 @@ Search across the collection or combine filters for vertical, channel, feature, 
         <option value="">Any</option>
       <option value="voice">Voice</option>
       <option value="sms">SMS</option>
+      <option value="email">Email</option>
       </select>
     </label>
     <label class="playbook-filter" for="filter-features">
@@ -94,6 +95,14 @@ Search across the collection or combine filters for vertical, channel, feature, 
     <h2>Retrieve AI Assistant Post-Call Summaries for Supervisor Reporting</h2>
     <p>Retrieve AI Assistant wrap-up summaries after contact completion and expose selected fields through a historical Analyzer report for supervisor visibility.</p>
     <span class="playbook-card__tags">Customer Service</span>
+    <span class="playbook-card__link">Open playbook on GitHub →</span>
+  </a>
+
+  <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/voice-flow-sms-and-email-confirmations" target="_blank" rel="noopener" data-verticals="" data-channels="voice,sms,email" data-features="ai-agent-autonomous-voice" data-customer_journeys="proactive-notifications" data-integrations="" data-complexity="intermediate" data-search="send sms and email confirmations from webex voice flow use one voice flow contract for requested sms and email confirmations on inbound and outbound campaign calls. voice-flow sms-confirmation email-confirmation source-flow-fulfillment campaign voice sms email ai agent - autonomous (voice) proactive notifications intermediate">
+    <span class="playbook-card__eyebrow">Playbook</span>
+    <h2>Send SMS and email confirmations from Webex Voice Flow</h2>
+    <p>Use one Voice Flow contract for requested SMS and email confirmations on inbound and outbound campaign calls.</p>
+    <span class="playbook-card__tags">Proactive Notifications</span>
     <span class="playbook-card__link">Open playbook on GitHub →</span>
   </a>
 
