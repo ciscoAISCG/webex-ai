@@ -1,0 +1,45 @@
+# Proposed classifications and ownership. For review.
+# last_validated is the latest cited lab evidence date. See the README for runtime gaps.
+schema_version: 2
+id: ai-memory-for-returning-voice-callers
+date_added: "2026-11-30"
+title: "Use AI Memory for returning voice callers"
+summary: "Verify customer insight creation, use by a returning caller's AI agent, and display in Agent Desktop Customer Journey."
+
+classification:
+  channels:
+    - voice
+  features:
+    - ai-agent-autonomous-voice
+  customer_journeys:
+    - customer-service
+  integrations:
+    - jds
+
+complexity: intermediate
+last_validated: "2026-11-28"
+
+ownership:
+  owner: "Krishna Tyagi"
+  maintaining_team: fde-team
+
+keywords:
+  - ai-memory
+  - customer-insights
+  - returning-caller
+  - customer-journey
+
+artifacts:
+  flows: []
+  settings: []
+  samples: []
+  tests: []
+
+validation:
+  environment: "Eligible Webex voice tenant, supported AI agent, eligible transcription and Agent Desktop Customer Journey."
+  expected_result: "A completed first call creates an insight. A later call with the same identity uses it in conversation and shows it to the human agent."
+
+security:
+  customer_data_removed: true
+  credentials_removed: true
+  tenant_identifiers_removed: true
