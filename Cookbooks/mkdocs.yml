@@ -95,6 +95,7 @@ nav:
       - Getting Started: getting-started.md
       - Architecture: architecture.md
       - Glossary: glossary.md
+      - CX Journey Viewer: cx-journey-viewer.md
   - Agent Design:
       - Prompt Design: prompt-design.md
       - Scripted AI Agent Design: scripted-ai-agent-design.md
