@@ -17,8 +17,9 @@
     "confirm_regional_entitlement": true,
     "enable_on_approved_test_tenant": true,
     "historical_seeding": "future-only",
-    "routing_identity": "same verified test customer identity on call one and call two",
-    "desktop_team_with_customer_journey": null
+    "routing_identity": "Same Journey Person ID and workspace for the inbound caller ANI and the original outbound campaign destination",
+    "desktop_team_with_customer_journey": null,
+    "phone_alias_format": "E.164"
   },
   "outbound_campaign": {
     "capture": {
@@ -28,7 +29,8 @@
       "cad_variable": "outbound_customer_phone",
       "type": "STRING",
       "make_agent_viewable": true,
-      "match_journey_alias_format": true
+      "match_journey_alias_format": true,
+      "purpose": "Preserve the customer destination through GoTo for an outbound Desktop lookup when needed"
     },
     "desktop_widget_fragment": {
       "comp": "customer-journey-widget",
@@ -40,7 +42,7 @@
       }
     },
     "verify_separately": {
-      "desktop": "Confirm the expected profile and prior interaction after the rep accepts.",
+      "desktop": "Confirm the expected profile and prior interaction after the rep accepts. cad-variable-lookup selects the Desktop profile.",
       "ai_agent": "Confirm incoming AI Memory in Studio and spoken use before the caller repeats the preference.",
       "new_outbound_insight": "Complete a transcribed outbound call with a new synthetic preference. Verify the resulting insight and its source interaction on the called customer's profile before testing recall."
     }
@@ -70,5 +72,25 @@
       "caller_utterance": "What options are available?",
       "expect": "The prior caller’s preference is absent."
     }
-  ]
+  ],
+  "cross_direction_recall": {
+    "test_identity": "Use the same approved E.164 test mobile as inbound caller and outbound destination.",
+    "capture_check": "After the source call ends, wait for a new insight on that profile and verify its sourceInteractionIds includes the source call ID.",
+    "directions": [
+      {
+        "source_call": "outbound_campaign",
+        "recall_call": "inbound",
+        "preference": "I want to choose my own repair shop when I compare my options.",
+        "recall_prompt": "Based on our previous conversation, what should we compare first?"
+      },
+      {
+        "source_call": "inbound",
+        "recall_call": "outbound_campaign",
+        "preference": "When comparing options, I want the full annual cost.",
+        "recall_prompt": "Based on what I told you last time, how should we compare the cost?"
+      }
+    ],
+    "pass_condition": "On each recall call, Studio shows the expected incoming memory and the AI uses it before the caller restates it.",
+    "no_answer_result": "Recall pending"
+  }
 }
