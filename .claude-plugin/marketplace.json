@@ -1,0 +1,48 @@
+{
+  "$schema": "https://claude.ai/schemas/marketplace.json",
+  "name": "ai-scg",
+  "owner": {
+    "name": "Cisco AI SCG"
+  },
+  "metadata": {
+    "description": "AI SCG plugins for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "scg-library",
+      "source": "./Plugins/scg-library",
+      "description": "Secure, read-only access to the SCG Library from Codex.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "scg-playbook",
+      "source": "./Plugins/scg-playbook",
+      "description": "Create visual-first SCG playbooks for Webex CX AI Agent and Contact Center use cases.",
+      "version": "0.3.0"
+    },
+    {
+      "name": "webex-ai-agent-creator",
+      "source": "./Plugins/webex-ai-agent-creator",
+      "description": "Design Webex AI Agent Studio assistants from business use cases, including production-ready instructions, action definitions, optional complete MCP tool contracts, and setup guidance.",
+      "version": "0.2.2"
+    },
+    {
+      "name": "webex-ai-agent-knowledgeoptimizer",
+      "source": "./Plugins/webex-ai-agent-knowledgeoptimizer",
+      "description": "Create and optimize use-case-aware knowledge content for Webex AI Agent Studio retrieval-augmented generation.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "webex-ai-validator",
+      "source": "./Plugins/webex-ai-validator",
+      "description": "Reviews Webex AI Agent instructions for the selected engine and channel, reports built-in guardrail impacts, identifies risks, and designs use-case validation tests.",
+      "version": "0.4.0"
+    },
+    {
+      "name": "webex-cx-ai-github-reader",
+      "source": "./Plugins/webex-cx-ai-github-reader",
+      "description": "Answers questions using current content from the ciscoAISCG/webex-cx-ai GitHub repository.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "scg-library",
+  "version": "0.1.0",
+  "description": "Secure, read-only access to the SCG Library from Codex.",
+  "author": {
+    "name": "AI SCG"
+  }
+}

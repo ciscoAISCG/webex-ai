@@ -1,0 +1,8 @@
+{
+  "name": "webex-ai-validator",
+  "version": "0.4.0",
+  "description": "Reviews Webex AI Agent instructions for the selected engine and channel, reports built-in guardrail impacts, identifies risks, and designs use-case validation tests.",
+  "author": {
+    "name": "AI SCG"
+  }
+}
