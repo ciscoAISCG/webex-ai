@@ -82,6 +82,14 @@ Search across the collection or combine filters for vertical, channel, feature, 
 <p id="playbook-empty" hidden>No playbooks match these filters.</p>
 
 <div class="playbook-grid" id="playbook-grid">
+  <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/ai-memory-for-returning-voice-callers" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="customer-service" data-integrations="jds" data-complexity="intermediate" data-search="use ai memory for returning voice callers verify customer insight creation, use by a returning caller&#x27;s ai agent, and display in agent desktop customer journey. ai-memory customer-insights returning-caller customer-journey voice ai agent - autonomous (voice) customer service jds intermediate">
+    <span class="playbook-card__eyebrow">Playbook</span>
+    <h2>Use AI Memory for returning voice callers</h2>
+    <p>Verify customer insight creation, use by a returning caller&#x27;s AI agent, and display in Agent Desktop Customer Journey.</p>
+    <span class="playbook-card__tags">Customer Service</span>
+    <span class="playbook-card__link">Open playbook on GitHub →</span>
+  </a>
+
   <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/outbound-campaign-screening-and-voicemail" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="proactive-notifications" data-integrations="" data-complexity="intermediate" data-search="handle call screening and voicemail in webex outbound campaigns route detected voicemail to an approved callback message and test live pickup and handset screening with a webex outbound ivr campaign. outbound-campaign call-screening answering-machine-detection voicemail voice ai agent - autonomous (voice) proactive notifications intermediate">
     <span class="playbook-card__eyebrow">Playbook</span>
     <h2>Handle call screening and voicemail in Webex outbound campaigns</h2>
@@ -103,14 +111,6 @@ Search across the collection or combine filters for vertical, channel, feature, 
     <h2>Send SMS and email confirmations from Webex Voice Flow</h2>
     <p>Use one Voice Flow contract for requested SMS and email confirmations on inbound and outbound campaign calls.</p>
     <span class="playbook-card__tags">Proactive Notifications</span>
-    <span class="playbook-card__link">Open playbook on GitHub →</span>
-  </a>
-
-  <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/ai-memory-for-returning-voice-callers" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="customer-service" data-integrations="jds" data-complexity="intermediate" data-search="use ai memory for returning voice callers verify customer insight creation, use by a returning caller&#x27;s ai agent, and display in agent desktop customer journey. ai-memory customer-insights returning-caller customer-journey voice ai agent - autonomous (voice) customer service jds intermediate">
-    <span class="playbook-card__eyebrow">Playbook</span>
-    <h2>Use AI Memory for returning voice callers</h2>
-    <p>Verify customer insight creation, use by a returning caller&#x27;s AI agent, and display in Agent Desktop Customer Journey.</p>
-    <span class="playbook-card__tags">Customer Service</span>
     <span class="playbook-card__link">Open playbook on GitHub →</span>
   </a>
 

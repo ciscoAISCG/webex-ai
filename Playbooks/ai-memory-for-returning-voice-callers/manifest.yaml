@@ -2,7 +2,7 @@
 # last_validated is the latest cited lab evidence date. See the README for runtime gaps.
 schema_version: 2
 id: ai-memory-for-returning-voice-callers
-date_added: "2026-11-30"
+date_added: "2026-12-01"
 title: "Use AI Memory for returning voice callers"
 summary: "Verify customer insight creation, use by a returning caller's AI agent, and display in Agent Desktop Customer Journey."
 
@@ -17,7 +17,7 @@ classification:
     - jds
 
 complexity: intermediate
-last_validated: "2026-11-28"
+last_validated: "2026-11-30"
 
 ownership:
   owner: "Krishna Tyagi"
