@@ -7,6 +7,7 @@ Browse by searching or filtering the [website catalog](../Cookbooks/docs/playboo
 | Playbook | Summary | Customer journey |
 |---|---|---|
 | [Use AI Memory for returning voice callers](ai-memory-for-returning-voice-callers/README.md) | Verify customer insight creation, use by a returning caller's AI agent, and display in Agent Desktop Customer Journey. | Customer Service |
+| [Webex AI Agent Engine Migration Playbook](webex-ai-agent-engine-migration/README.md) | Migrate an existing autonomous voice agent from Webex AI Pro 1.0 to its corresponding 2.0 engine. Test a separate candidate, compare both versions with controlled voice traffic, and retain a rollback path. | Routing & Transfer |
 | [Handle call screening and voicemail in Webex outbound campaigns](outbound-campaign-screening-and-voicemail/README.md) | Route detected voicemail to an approved callback message and test live pickup and handset screening with a Webex outbound IVR campaign. | Proactive Notifications |
 | [Retrieve AI Assistant Post-Call Summaries for Supervisor Reporting](post-call-ai-summary-reporting/README.md) | Retrieve AI Assistant wrap-up summaries after contact completion and expose selected fields through a historical Analyzer report for supervisor visibility. | Customer Service |
 | [Send SMS and email confirmations from Webex Voice Flow](voice-flow-sms-and-email-confirmations/README.md) | Use one Voice Flow contract for requested SMS and email confirmations on inbound and outbound campaign calls. | Proactive Notifications |

@@ -90,6 +90,14 @@ Search across the collection or combine filters for vertical, channel, feature, 
     <span class="playbook-card__link">Open playbook on GitHub →</span>
   </a>
 
+  <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/webex-ai-agent-engine-migration" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="routing-transfer" data-integrations="" data-complexity="intermediate" data-search="webex ai agent engine migration playbook migrate an existing autonomous voice agent from webex ai pro 1.0 to its corresponding 2.0 engine. test a separate candidate, compare both versions with controlled voice traffic, and retain a rollback path. engine-migration optimize-instructions traffic-allocation rollback voice ai agent - autonomous (voice) routing &amp; transfer intermediate">
+    <span class="playbook-card__eyebrow">Playbook</span>
+    <h2>Webex AI Agent Engine Migration Playbook</h2>
+    <p>Migrate an existing autonomous voice agent from Webex AI Pro 1.0 to its corresponding 2.0 engine. Test a separate candidate, compare both versions with controlled voice traffic, and retain a rollback path.</p>
+    <span class="playbook-card__tags">Routing &amp; Transfer</span>
+    <span class="playbook-card__link">Open playbook on GitHub →</span>
+  </a>
+
   <a class="playbook-card" href="https://github.com/ciscoAISCG/webex-cx-ai/tree/main/Playbooks/outbound-campaign-screening-and-voicemail" target="_blank" rel="noopener" data-verticals="" data-channels="voice" data-features="ai-agent-autonomous-voice" data-customer_journeys="proactive-notifications" data-integrations="" data-complexity="intermediate" data-search="handle call screening and voicemail in webex outbound campaigns route detected voicemail to an approved callback message and test live pickup and handset screening with a webex outbound ivr campaign. outbound-campaign call-screening answering-machine-detection voicemail voice ai agent - autonomous (voice) proactive notifications intermediate">
     <span class="playbook-card__eyebrow">Playbook</span>
     <h2>Handle call screening and voicemail in Webex outbound campaigns</h2>
