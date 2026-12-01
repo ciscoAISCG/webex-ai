@@ -1,0 +1,42 @@
+schema_version: 2
+id: webex-ai-agent-engine-migration
+date_added: "2026-12-01"
+title: "Webex AI Agent Engine Migration Playbook"
+summary: "Migrate an existing autonomous voice agent from Webex AI Pro 1.0 to its corresponding 2.0 engine. Test a separate candidate, compare both versions with controlled voice traffic, and retain a rollback path."
+
+classification:
+  channels:
+    - voice
+  features:
+    - ai-agent-autonomous-voice
+  customer_journeys:
+    - routing-transfer
+
+complexity: intermediate
+last_validated: "2026-11-30"
+
+ownership:
+  owner: gasathiy
+  maintaining_team: fde-team
+
+keywords:
+  - engine-migration
+  - optimize-instructions
+  - traffic-allocation
+  - rollback
+
+artifacts:
+  flows: []
+  settings: []
+  samples:
+    - artifacts/webex-ai-agent-migration-playbook-no-footer-mark.docx
+  tests: []
+
+validation:
+  environment: "Webex AI Agent Studio and Webex Contact Center Flow Designer, using a controlled voice test entry point."
+  expected_result: "Both branches reach the intended agent, downstream references work on both branches, the candidate meets the agreed acceptance criteria, and the original routing can be restored."
+
+security:
+  customer_data_removed: true
+  credentials_removed: true
+  tenant_identifiers_removed: true
