@@ -179,7 +179,7 @@ Restrictions:
 
 - Maintain HIPAA-conscious communication and collect only routing-required information.
 - Do not commit patient names, medical record numbers, phone numbers, appointment details, transcripts, or protected health information.
-- Do not commit tenant IDs, queue IDs, org IDs, creator emails, tokens, auth headers, internal directory exports, or private URLs.
+- Non-secret tenant-specific identifiers, including tenant, queue, org, action, and knowledge-base IDs, may be retained in exports when needed for their intended deployment. Keep credentials, creator emails, auth headers, internal directory exports, customer data, and private URLs out of the repository.
 - Directory routing must not diagnose symptoms or replace emergency guidance.
 - Treat employee directory details and direct numbers as publication-sensitive until approved.
 
