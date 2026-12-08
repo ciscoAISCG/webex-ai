@@ -69,8 +69,8 @@ The included create and update schemas describe the flat ServiceNow HTTP bodies.
 
 | JSON export file name | Detailed description |
 |---|---|
-| [`Incident_Management_AI_Agent.json`](exports/Incident_Management_AI_Agent.json) | Autonomous voice AI Agent export with five ServiceNow-hosted MCP tools and the built-in Agent handover tool. It contains sanitized MCP URL, server ID, and environment placeholders that must be rebound after import. |
-| [`Incident_Management_AI_Flow.json`](exports/Incident_Management_AI_Flow.json) | Webex Contact Center telephony flow that invokes the autonomous Agent, disconnects on `ENDED`, and sends `ESCALATE` or `error` outcomes to a placeholder handoff queue. Rebind the organization, Agent, flow, and queue identifiers. |
+| [`Incident_Management_AI_Agent.json`](exports/Incident_Management_AI_Agent.json) | Autonomous voice AI Agent export with five ServiceNow-hosted MCP tools and the built-in Agent handover tool. It contains a placeholder MCP URL and may retain a non-secret MCP server ID for the source tenant; rebind the endpoint, authentication, server ID, and tool associations after import. |
+| [`Incident_Management_AI_Flow.json`](exports/Incident_Management_AI_Flow.json) | Webex Contact Center telephony flow that invokes the autonomous Agent, disconnects on `ENDED`, and sends `ESCALATE` or `error` outcomes to the configured handoff queue. Non-secret organization, Agent, flow, and queue IDs may be retained for the source tenant; rebind them when importing elsewhere. |
 | [`create_incident.schema.json`](exports/servicenow/schemas/create_incident.schema.json) | ServiceNow request-body schema for `POST /incidents`, including confirmation, trusted caller reference, issue details, impact/scope values, and idempotency input. |
 | [`update_incident.schema.json`](exports/servicenow/schemas/update_incident.schema.json) | ServiceNow request-body schema for `PUT /incidents/{incident_number}`. The resource enforces the different requirements for update, resolve, and close operations. |
 
@@ -106,7 +106,7 @@ The full scenario set is in [`test-cases.md`](resources/test-cases.md).
 ## Import and Rebind Notes
 
 - Import the Agent export, then onboard or select the target ServiceNow-hosted MCP server.
-- Rebind the placeholder MCP server ID, endpoint URL, authentication connection, and tool associations.
+- Verify or rebind the MCP server ID, endpoint URL, authentication connection, and tool associations.
 - Ingest no knowledge base for this playbook; it is an incident-management pattern, not a knowledge-search flow.
 - Import the Flow Designer export and rebind the Agent activity and handoff queue.
 - Verify the Agent's native language, voice, disclosure policy, and human handoff behavior for the target tenant.
@@ -120,7 +120,7 @@ The full scenario set is in [`test-cases.md`](resources/test-cases.md).
 - Keep ServiceNow OAuth material in approved secret storage and out of Agent prompts, exports, logs, incident notes, and Git.
 - Use synthetic incident numbers and examples for testing and screenshots.
 - Review retention, redaction, audit, monitoring, and handoff metadata before production use.
-- The public package intentionally contains placeholders instead of the source Qualcomm tenant's endpoint and environment identifiers.
+- Non-secret tenant-specific Webex IDs for MCP servers, organizations, flows, Agents, and queues may be retained in public exports when needed to preserve deployment bindings. Do not include credentials, creator emails, private URLs, customer data, employee identifiers, or ServiceNow `sys_id` values.
 
 ## Known Limitations
 

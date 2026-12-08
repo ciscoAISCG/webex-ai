@@ -59,8 +59,8 @@ The workflow diagram above shows the voice flow, autonomous Agent, ServiceNow-ho
 
 | JSON export file name | Detailed description |
 |---|---|
-| [ServiceNow_Account_Recovery_AI_Agent.json](exports/ServiceNow_Account_Recovery_AI_Agent.json) | AI Agent Studio voice agent with five ServiceNow MCP tools and native Agent handover. The MCP endpoint and server ID are placeholders; rebind endpoint, OAuth connection, server ID, and tool associations after import. |
-| [ServiceNow_Account_Recovery_Flow.json](exports/ServiceNow_Account_Recovery_Flow.json) | Contact Center voice flow that invokes the Agent, routes ESCALATE to a placeholder service-desk queue, and disconnects on ENDED. Rebind organization, flow, Agent, and queue values. |
+| [ServiceNow_Account_Recovery_AI_Agent.json](exports/ServiceNow_Account_Recovery_AI_Agent.json) | AI Agent Studio voice agent with five ServiceNow MCP tools and native Agent handover. The endpoint is a placeholder; the non-secret MCP server and tool IDs may be retained for the source tenant. Rebind the endpoint, OAuth connection, server ID, and tool associations when importing into another tenant. |
+| [ServiceNow_Account_Recovery_Flow.json](exports/ServiceNow_Account_Recovery_Flow.json) | Contact Center voice flow that invokes the Agent, routes ESCALATE to the configured service-desk queue, and disconnects on ENDED. Non-secret organization, flow, Agent, and queue IDs may be retained for the source tenant; rebind them when importing elsewhere. |
 | [reset_user_password.schema.json](exports/servicenow/schemas/reset_user_password.schema.json) | Request schema for a temporary password reset for a verified eligible user. |
 | [unlock_user_account.schema.json](exports/servicenow/schemas/unlock_user_account.schema.json) | Request schema for unlocking a verified eligible account. |
 | [verify_security_answers.schema.json](exports/servicenow/schemas/verify_security_answers.schema.json) | Request schema for three question-and-answer pairs associated with the looked-up user. |
@@ -93,12 +93,13 @@ Use synthetic records in a nonproduction instance. [test-cases.md](resources/tes
 
 ## Security, Privacy, and Publishing Notes
 
-- Never commit OAuth credentials, client secrets, bearer tokens, authentication headers, live ServiceNow URLs, or real employee records.
+- Never commit OAuth credentials, client secrets, bearer tokens, authentication headers, live ServiceNow URLs, creator emails, or real employee records.
 - Treat employee IDs, account status, security questions and answers, temporary passwords, and ServiceNow sys_ids as sensitive.
+- Non-secret tenant-specific Webex IDs for MCP servers, organizations, flows, Agents, and queues may be retained in public exports when needed to preserve deployment bindings. Do not include credentials, private URLs, customer data, or ServiceNow sys_ids.
 - Do not disclose account existence, status, recorded names, failed question details, internal IDs, or ineligibility reasons to callers.
 - Do not pass security answers or temporary passwords to the human queue.
 - Use approved secret storage for OAuth credentials and review logs and transcript retention for sensitive values.
-- The public exports use placeholders for MCP, tenant, Agent, and queue bindings.
+- Public exports may retain non-secret tenant-specific Webex IDs; use placeholders for live ServiceNow endpoints, authentication, and other private values.
 
 ## Known Limitations
 
