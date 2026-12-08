@@ -81,9 +81,9 @@
         "authentication": {
           "type": "OAuth2_clientCredentials"
         },
-        "serverId": "REPLACE_WITH_MCP_SERVER_ID",
+        "serverId": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_icon_url": "https://YOUR_MCP_SERVER_ICON_URL",
-        "server_id": "REPLACE_WITH_MCP_SERVER_ID",
+        "server_id": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_name": "ServiceNow Hosted Incident MCP",
         "transport": "streamableHTTP",
         "type": "mcp",
@@ -126,9 +126,9 @@
         "authentication": {
           "type": "OAuth2_clientCredentials"
         },
-        "serverId": "REPLACE_WITH_MCP_SERVER_ID",
+        "serverId": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_icon_url": "https://YOUR_MCP_SERVER_ICON_URL",
-        "server_id": "REPLACE_WITH_MCP_SERVER_ID",
+        "server_id": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_name": "ServiceNow Hosted Incident MCP",
         "transport": "streamableHTTP",
         "type": "mcp",
@@ -165,9 +165,9 @@
         "authentication": {
           "type": "OAuth2_clientCredentials"
         },
-        "serverId": "REPLACE_WITH_MCP_SERVER_ID",
+        "serverId": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_icon_url": "https://YOUR_MCP_SERVER_ICON_URL",
-        "server_id": "REPLACE_WITH_MCP_SERVER_ID",
+        "server_id": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_name": "ServiceNow Hosted Incident MCP",
         "transport": "streamableHTTP",
         "type": "mcp",
@@ -261,9 +261,9 @@
         "authentication": {
           "type": "OAuth2_clientCredentials"
         },
-        "serverId": "REPLACE_WITH_MCP_SERVER_ID",
+        "serverId": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_icon_url": "https://YOUR_MCP_SERVER_ICON_URL",
-        "server_id": "REPLACE_WITH_MCP_SERVER_ID",
+        "server_id": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_name": "ServiceNow Hosted Incident MCP",
         "transport": "streamableHTTP",
         "type": "mcp",
@@ -300,9 +300,9 @@
         "authentication": {
           "type": "OAuth2_clientCredentials"
         },
-        "serverId": "REPLACE_WITH_MCP_SERVER_ID",
+        "serverId": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_icon_url": "https://YOUR_MCP_SERVER_ICON_URL",
-        "server_id": "REPLACE_WITH_MCP_SERVER_ID",
+        "server_id": "baeareicdnixpg7wrtvbaz7vfjov5dmvtb4xywu5k3txuorcrazsghlfbk4",
         "server_name": "ServiceNow Hosted Incident MCP",
         "transport": "streamableHTTP",
         "type": "mcp",

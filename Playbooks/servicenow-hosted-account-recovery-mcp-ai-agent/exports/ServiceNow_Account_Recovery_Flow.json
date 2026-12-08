@@ -1,7 +1,7 @@
 {
-  "orgId": "REPLACE_WITH_ORG_ID",
+  "orgId": "3f4ac69f-e86a-4d6a-b016-f0b0b7445c1d",
   "version": 2,
-  "id": "REPLACE_WITH_FLOW_EXPORT_ID",
+  "id": "6aff21f7a7e59de732fdb858",
   "flowType": "FLOW",
   "name": "ServiceNow_Account_Recovery",
   "description": "Voice flow for ServiceNow account recovery with autonomous AI agent handoff.",
@@ -47,7 +47,7 @@
           "eventName": "",
           "configIdRadioGroup": "staticConfigId",
           "pitch": "0.0",
-          "virtualAgentId": "REPLACE_WITH_AI_AGENT_ID",
+          "virtualAgentId": "6af360e5547f6aaf3e8e3460",
           "_renderRequestTimestamp": 1794863309967,
           "virtualAgentId:name": "YOUR_AI_AGENT_NAME",
           "terminationDelay": 30,
@@ -76,7 +76,7 @@
           "fallbackQueue": null,
           "queueRadioGroup": "staticQueue",
           "channelType_type": null,
-          "destination": "REPLACE_WITH_HANDOFF_QUEUE_ID",
+          "destination": "bca6e173-a0b3-4e31-a02d-920e59c1fe9b",
           "destination_name": "YOUR_HANDOFF_QUEUE",
           "channelType": "TELEPHONY",
           "skills": null,
@@ -302,7 +302,7 @@
           "eventName": "",
           "configIdRadioGroup": "staticConfigId",
           "pitch": "0.0",
-          "virtualAgentId": "REPLACE_WITH_AI_AGENT_ID",
+          "virtualAgentId": "6af360e5547f6aaf3e8e3460",
           "_renderRequestTimestamp": 1794863309967,
           "virtualAgentId:name": "YOUR_AI_AGENT_NAME",
           "terminationDelay": 30,
@@ -425,7 +425,7 @@
           "channelType:name": "Voice",
           "fallbackQueue": null,
           "queueRadioGroup": "staticQueue",
-          "destination": "REPLACE_WITH_HANDOFF_QUEUE_ID",
+          "destination": "bca6e173-a0b3-4e31-a02d-920e59c1fe9b",
           "channelType": "TELEPHONY",
           "skills": null,
           "activityId": "5f114550ef5cfc454fbbf133",
@@ -662,7 +662,7 @@
       "gridSize": 20
     }
   },
-  "flowId": "REPLACE_WITH_FLOW_ID",
+  "flowId": "6afb6b18069b68716fb6aca4",
   "eventFlows": {
     "eventsMap": {
       "GLOBAL_EVENTS": {
@@ -1354,10 +1354,10 @@
   "validating": true,
   "persist": true,
   "validationResults": [],
-  "createdBy": "REPLACE_WITH_CREATOR",
-  "createdDate": "REPLACE_AFTER_IMPORT",
-  "lastModifiedDate": "REPLACE_AFTER_IMPORT",
-  "lastModifiedBy": "REPLACE_WITH_CREATOR",
+  "createdBy": "",
+  "createdDate": "2026-11-19T16:21:11.76",
+  "lastModifiedDate": "2026-11-19T16:21:11.76",
+  "lastModifiedBy": "",
   "variableOrders": {
     "pop-over": [
       {
